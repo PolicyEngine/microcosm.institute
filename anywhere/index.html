@@ -456,10 +456,9 @@
     </div>
     <div class="prose">
       <p>
-        The US support, recalibrated to Belgian published totals, is the
-        first deployment-leg result this page can report in full. Both
-        numbers below come from a completed Microcosm BE run, not a
-        benchmark still executing.
+        For Belgium, Microcosm reweights US survey households from the open
+        US support to Belgian published totals. Both figures come from one
+        completed Microcosm BE run, the deployment leg's first full result.
       </p>
     </div>
     <div class="metrics">
@@ -471,21 +470,23 @@
       <div class="metric">
         <span class="metric-label mono">Axiom vs. EUROMOD, worker SSC</span>
         <span class="metric-val">€643<span class="metric-vs">apart on €20.9B</span></span>
-        <span class="metric-note">identical recalibrated population, independent engines</span>
+        <span class="metric-note">same reweighted US households, independent engines</span>
       </div>
     </div>
     <p class="caveat">
-      <span class="mono">[SOURCE: Microcosm BE run &lt;sha/date&gt;] — pending pin.</span>
       The identical-population design is what makes the €643 figure a
       statement about engine agreement, not data quality: both the Axiom
       Belgian engine and EUROMOD compute worker social security
-      contributions on the exact same recalibrated households, so the
+      contributions on the same US survey households, reweighted to Belgian
+      totals, so the
       €643 gap on €20.9 billion isolates disagreement between the two
       engines' rules from any disagreement about who is in the population.
       This is the deployment leg described above — no native Belgian
       microdata sits behind either number, so cross-engine agreement is the
       check available, not a substitute for the FRS-style holdout the UK
-      leg runs.
+      leg runs. Worker contributions also count among the 21 calibration
+      targets, and the reweighting holds their total within 0.2% of the
+      ONSS figure, so the €20.9 billion level tests nothing out of sample.
     </p>
     <p class="caveat">
       <strong>A proportionality caveat this figure needs every time it's cited.</strong>
@@ -497,13 +498,23 @@
       contributable pay — and rules out implementation drift between them,
       but it's a weak discriminator: a proportional levy has little
       nonlinearity (thresholds, bands, means tests, caps) for two engines to
-      disagree about. A sharper validation ladder is planned, not yet run:
-      per-record agreement rather than the aggregate alone, extension to
-      genuinely nonlinear programs, and agreement on reform-induced deltas
-      rather than baseline levels — tracked at
-      <span class="mono">axiom-rules-engine#77</span>. Until that ladder
-      runs, read this figure as a necessary but weak check, not as evidence
-      the two engines agree on the rules generally.
+      disagree about. A sharper validation ladder, tracked at
+      <a class="mono" href="https://github.com/TheAxiomFoundation/axiom-rules-engine/issues/77">axiom-rules-engine#77</a>,
+      has run in part. Per record, the two engines' employee contributions
+      agree on all 78,479 worker records to within €0.028 a year in a
+      <a href="https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/reports/be-euromod-per-record-2026-07-06.md">6 July 2026 run</a>.
+      On income tax, a nonlinear program, Axiom matches EUROMOD to the cent
+      in two of three controlled cases of single-earner married couples and
+      comes within €4.73 in the third
+      (<a class="mono" href="https://github.com/TheAxiomFoundation/rulespec-be/pull/118">rulespec-be#118</a>).
+      Across the whole population, the 6 July run found no per-record match
+      on income tax, because Axiom's Belgian rules left out parts of the tax
+      that EUROMOD computes, such as dependants' supplements. Per-record
+      checks of the work-bonus reduction and of means-tested social
+      assistance have not run, and neither has a comparison of the two
+      engines' responses to two or more reforms. Until those steps run, read
+      this figure as a necessary but weak check, not as evidence the two
+      engines agree on the rules generally.
     </p>
     <p class="research-link mono">
       <a href="/support">A foreign support is an admissible occupant of this slot — the referee prices what it costs.</a>
