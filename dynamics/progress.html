@@ -181,7 +181,7 @@
       adjudication step where audits disagree, and a correction sweep whose
       output is folded into the governing ledger. Q5 documents are annotated
       by two independent lanes and sealed only by a reconciliation of both.
-      This page reads its data live from the
+      <span id="snapshot-source">The source for this campaign snapshot is the</span>
       <a href="https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/progress/progress.json">committed
       snapshot</a> in the microcosm-dynamics repository.
     </div>
@@ -228,11 +228,13 @@
   var COPY = {
     stopped: {
       lede: "this page records the verification campaign that ran on top of them",
-      built: "Complete and in the repository as of the snapshot; the campaign below was the verification layer on top."
+      built: "Complete and in the repository as of the snapshot; the campaign below was the verification layer on top.",
+      source: "The source for this campaign snapshot is the"
     },
     running: {
       lede: "this page tracks the verification campaign running on top of them",
-      built: "Complete and in the repository today; the campaign below is the verification layer on top."
+      built: "Complete and in the repository today; the campaign below is the verification layer on top.",
+      source: "This page reads its data live from the"
     }
   };
 
@@ -247,6 +249,8 @@
   var LINK_HOSTS = ["microcosm.institute", "policyengine.org", "www.policyengine.org"];
 
   function noteHref(target) {
+    if (target.startsWith("<") && target.endsWith(">")) target = target.slice(1, -1);
+    if (!target || /[<>]/.test(target)) return null;
     var url;
     try { url = new URL(target, UPSTREAM_DOCS); } catch (e) { return null; }
     if (url.protocol !== "https:" || url.username || url.password) return null;
@@ -262,8 +266,8 @@
 
   // Append text to parent, rendering each [label](target) as a link and
   // everything else as plain text. The helper interprets no other Markdown:
-  // emphasis and code show as typed, ![alt](src) shows as "!" and a link,
-  // and it reads a target in <angle brackets> literally.
+  // emphasis and code show as typed, and ![alt](src) shows as "!" and a link.
+  // Angle brackets around a link target delimit the URL.
   function appendWithLinks(parent, text) {
     var re = /\[([^\]]+)\]\(([^()\s]+)\)/g;
     var last = 0;
@@ -289,17 +293,19 @@
 
   function render(data, live) {
     var note = data.archived && data.archived.note;
+    note = typeof note === "string" && note.trim();
     var notice = document.getElementById("archived");
     if (note) {
       var noteText = document.getElementById("archived-text");
       noteText.textContent = "";
       noteText.appendChild(el("strong", null, "Historical snapshot."));
-      appendWithLinks(noteText, " " + String(note));
+      appendWithLinks(noteText, " " + note);
     }
     notice.hidden = !note;
     var copy = note ? COPY.stopped : COPY.running;
     document.getElementById("lede-campaign").textContent = copy.lede;
     document.getElementById("built-note").textContent = copy.built;
+    document.getElementById("snapshot-source").textContent = copy.source;
 
     // A stopped campaign gets no live dot and no "Live" wording, even when
     // the data comes fresh from the repository.
@@ -491,15 +497,16 @@
 
   fetch("https://raw.githubusercontent.com/PolicyEngine/microcosm-dynamics/master/docs/progress/scorecard.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-    .then(function (d) { if (d && d.gates) renderScorecard(d); })
-    .catch(function () { /* baked scorecard stays */ });
+    .then(function (d) { if (d && d.gates) renderScorecard(d); },
+      function () { /* Fetch or parse failed; the baked scorecard stays. */ })
+    .catch(function () { renderScorecard(BAKED_SCORECARD); });
 
   fetch(DATA_URL, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then(function (d) {
       if (d && d.arms && d.forecast && d.milestones) render(d, true);
-    })
-    .catch(function () { /* baked snapshot stays */ });
+    }, function () { /* Fetch or parse failed; the baked snapshot stays. */ })
+    .catch(function () { render(BAKED, false); });
 })();
 </script>
 </body>
