@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Anywhere — microcosm</title>
-<meta name="description" content="Most countries' household microdata is restricted. microcosm's open US support recalibrated to a new geography's published totals — validated in the UK against held-out survey microdata, deployed in Belgium where none exists." />
+<meta name="description" content="Most countries' household microdata is restricted. microcosm recalibrated its open US support to new geographies' published totals, validated it in the UK against held-out survey microdata and piloted it in Belgium without a native survey holdout." />
 <meta property="og:title" content="Anywhere — microcosm" />
 <meta property="og:description" content="One operation, three domain distances: a congressional district, the UK, and Belgium. Rules engines are no longer the bottleneck. Data access is." />
 <meta property="og:type" content="article" />
@@ -132,7 +132,7 @@
     <figure class="diagram-figure">
       <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="anywhere-distance-title anywhere-distance-desc">
         <title id="anywhere-distance-title">One reweighting operator at three domain distances</title>
-        <desc id="anywhere-distance-desc">A horizontal domain-distance axis from small to large. Three stops sit on it. The first, a US congressional district, reweights one national file to a sub-national geography inside the same institutions — the smallest shift, an established and shipped microcosm method. The second, the United Kingdom, reweights the US support to UK published totals and is the held-out validation leg: it is scored against native UK survey microdata (the Family Resources Survey). Its first, version-one, evaluation ran three of four survey views clearly distinct from the native file; a repaired version-1.1 rerun moved in two directions at once — the pre-registered headline improved to two of four views clearly distinct, while the same feed upgrade nearly doubled one view's continuous energy-distance gap to its floor; a version-1.2 rerun then applied a single declared mapping fix on top of that repair and closed almost all of that same gap, from twelve and a half times the sampling-noise floor to one and a half times it, while the pre-registered headline held exactly where it was. The third, Belgium, reweights the same US support to Belgian published totals with no comparable native microdata to validate against; it is the zero-shot deployment leg, cross-checked instead against an independent tax-benefit engine, EUROMOD, on an identical population. All three stops are the same operator — reweighting a frozen support to a new geography's totals — differing only in how far the target sits from the source.</desc>
+        <desc id="anywhere-distance-desc">A horizontal domain-distance axis from small to large. Three stops sit on it. The first, a US congressional district, reweights one national file to a sub-national geography inside the same institutions — the smallest shift, an established and shipped microcosm method. The second, the United Kingdom, reweights the US support to UK published totals and is the held-out validation leg: it is scored against native UK survey microdata (the Family Resources Survey). Its first, version-one, evaluation ran three of four survey views clearly distinct from the native file; a repaired version-1.1 rerun moved in two directions at once — the pre-registered headline improved to two of four views clearly distinct, while the same feed upgrade nearly doubled one view's continuous energy-distance gap to its floor; a version-1.2 rerun then applied a single declared mapping fix on top of that repair and closed almost all of that same gap, from twelve and a half times the sampling-noise floor to one and a half times it, while the pre-registered headline held exactly where it was. The third, Belgium, reweights the same US support to Belgian published totals. microcosm ran its July 2026 pilot, the zero-shot deployment leg, without a native survey holdout. Two tax-benefit engines, the Axiom Belgian engine and EUROMOD, computed contributions and taxes on the same reweighted population. All three stops are the same operator — reweighting a frozen support to a new geography's totals — differing only in how far the target sits from the source.</desc>
 
         <!-- axis -->
         <line class="dg-gridline" x1="60" y1="200" x2="800" y2="200"/>
@@ -168,7 +168,7 @@
         <text class="dg-title" x="656" y="72">Belgium</text>
         <text class="dg-label" x="656" y="90">zero-shot deployment leg</text>
         <text class="dg-label-accent" x="656" y="106">20/21 targets within 1.8%</text>
-        <text class="dg-label" x="656" y="122" style="font-size:9.5px;">no native microdata to score against</text>
+        <text class="dg-label" x="656" y="122" style="font-size:9.5px;">pilot · no native holdout</text>
         <path class="dg-edge" d="M 720 134 L 720 193"/>
 
         <!-- shared operator caption, below axis -->
@@ -180,7 +180,7 @@
         <path class="dg-edge" d="M 720 207 C 720 240, 460 240, 460 256"/>
       </svg>
       <figcaption>
-        Three actual runs of the same reweighting operator, placed by domain distance. The congressional-district leg (microcosm's local-area method), the UK leg (v1.2 measured against the held-out FRS, below), and the Belgium leg (measured below) all sit on solid ground. The UK leg's held-out verdict — two of four survey views clearly distinct from native microdata, down from three of four on the as-found file and unchanged since the repaired feed — is the paper's thesis made quantitative; the same repair nearly doubled a different view's continuous energy-distance gap to its floor, and a further declared mapping fix then closed nearly all of that gap while the verdict itself never moved — results reported alongside each other, not one in place of the last. <strong>Same operator, increasing distance</strong> — small and same-institutions at the congressional-district end, large and different-institutions at the Belgium end.
+        Three actual runs of the same reweighting operator, placed by domain distance. The congressional-district leg (microcosm's local-area method), the UK leg (v1.2 measured against the held-out FRS, below), and the Belgium leg (a July 2026 pilot, measured below) all ran the same operator. The UK leg's held-out verdict — two of four survey views clearly distinct from native microdata, down from three of four on the as-found file and unchanged since the repaired feed — is the paper's thesis made quantitative; the same repair nearly doubled a different view's continuous energy-distance gap to its floor, and a further declared mapping fix then closed nearly all of that gap while the verdict itself never moved — results reported alongside each other, not one in place of the last. <strong>Same operator, increasing distance</strong> — small and same-institutions at the congressional-district end, large and different-institutions at the Belgium end.
       </figcaption>
     </figure>
     <div class="distance-rail">
@@ -215,11 +215,10 @@
         <span class="card-id">stop 3</span>
         <h4>Belgium</h4>
         <p>
-          The zero-shot deployment leg, where no comparable native microdata
-          exists to score against. Checked instead by running the Axiom
-          Belgian engine and EUROMOD on the same US survey households,
-          reweighted to Belgian totals, which isolates engine agreement from
-          data quality. Numbers below.
+          The zero-shot deployment leg. microcosm ran its July 2026 pilot
+          without a native survey holdout. The Axiom Belgian engine and
+          EUROMOD computed contributions and taxes on the same US survey
+          households, reweighted to Belgian totals.
         </p>
       </div>
     </div>
@@ -237,11 +236,10 @@
         then score against that ground truth once. The UK supplies the
         ground-truth leg because native survey microdata — the Family
         Resources Survey — exists to hold out and score against. Belgium
-        supplies the deployment leg precisely because that check is
-        unavailable: no comparably granular Belgian household microdata sits
-        behind the recalibration, so deployment is checked the only way
-        available, cross-engine agreement on an identical population, rather
-        than against native microdata.
+        supplies the deployment leg: microcosm ran the July 2026 pilot
+        without a native survey holdout, and the Axiom Belgian engine and
+        EUROMOD computed contributions and taxes on its reweighted
+        households.
       </p>
       <p>
         <strong>Calibration forces target-geography totals to match by
@@ -281,14 +279,12 @@
         </p>
       </article>
       <article class="card">
-        <header><span class="card-id mono">deploy anyway</span><span class="tag tag-live">pilot measured</span></header>
-        <h3>No native microdata, cross-engine check instead</h3>
+        <header><span class="card-id mono">deploy anyway</span><span class="tag tag-live">July pilot</span></header>
+        <h3>Cross-engine check, no native holdout</h3>
         <p>
-          Belgium has no held-out survey microdata to score against, so
-          deployment is checked the way that is actually available: an
-          independent tax-benefit engine, EUROMOD, computing worker
-          contributions on the same US survey households, reweighted to
-          Belgian totals.
+          microcosm ran its July 2026 Belgian pilot without a native survey
+          holdout, and EUROMOD and the Axiom Belgian engine computed
+          contributions and taxes on its reweighted US survey households.
         </p>
       </article>
     </div>
@@ -452,17 +448,23 @@
 
   <section id="belgium" class="band">
     <div class="band-head">
-      <span class="kicker mono anywhere-accent">06 — measured now</span>
-      <h2>Belgium: 20 of 21 targets, one engine cross-check.</h2>
+      <span class="kicker mono anywhere-accent">06 — the July pilot, measured</span>
+      <h2>Belgium: microcosm hit 20 of 21 targets within 1.8%, and two engines scored its households.</h2>
     </div>
     <div class="prose">
       <p>
-        For Belgium, microcosm reweights US survey households from its US
-        support to Belgian published totals. Both figures come from its July
-        2026 Belgian pilot, a demonstration population that read US incomes
-        as euros at par
+        For its July 2026 Belgian pilot, microcosm reweighted US survey
+        households from its US support to Belgian published totals, reading
+        US incomes as euros at par
         (<a class="mono" href="https://github.com/PolicyEngine/microcosm/issues/259">microcosm#259</a>).
-        Both engines read those same inputs.
+        The pilot built a demonstration population, whose totals compare the
+        engines and don't estimate Belgium. The
+        <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4871041634">2 July run</a> behind the
+        €643 comparison reported all 21 calibration targets within 1.8%. In a
+        <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4898184242">6 July rerun</a> of the same
+        par build, 20 of 21 landed within 1.8% and the other within 2.2%. A
+        currency-converted version matched that count. microcosm did not
+        rerun the contribution comparison on that version.
       </p>
     </div>
     <div class="metrics">
@@ -472,68 +474,117 @@
         <span class="metric-note">Statbel age×sex×NUTS1, SPF fiscal income, ONSS worker SSC, ONEM unemployment</span>
       </div>
       <div class="metric">
-        <span class="metric-label mono">Axiom vs. EUROMOD, worker SSC</span>
+        <span class="metric-label mono">Axiom Belgian engine vs. EUROMOD, SSC before work bonus</span>
         <span class="metric-val">€643<span class="metric-vs">apart on €20.9B</span></span>
-        <span class="metric-note">same reweighted US households, independent engines</span>
+        <span class="metric-note">same reweighted US households, 2 July run</span>
       </div>
     </div>
     <p class="caveat">
-      The identical-population design makes the €643 figure a statement
-      about engine agreement, not data quality. Both the Axiom Belgian
-      engine and EUROMOD compute worker social security contributions on
-      the same reweighted households. The €643 gap on €20.9 billion
-      therefore isolates disagreement between the two engines' rules from
-      any disagreement about who is in the population.
-      This is the deployment leg described above — no native Belgian
-      microdata sits behind either number, so cross-engine agreement is the
-      check available, not a substitute for the FRS-style holdout the UK
-      leg runs. Worker contributions also count among the 21 calibration
-      targets, and the reweighting holds their total within 0.2% of the
-      ONSS figure, so the €20.9 billion level tests nothing out of sample.
+      Both engines priced the same households, so the €643 gap measures how
+      closely the engines agree and says nothing about data quality. In a
+      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4871041634">2 July run</a> on the pilot,
+      the Axiom Belgian engine and EUROMOD computed employee contributions
+      before the work-bonus reduction on the same reweighted households and
+      the same gross pay. Their weighted annual totals came €643 apart on
+      €20.9 billion. No native Belgian microdata sits behind either number,
+      so cross-engine agreement does not substitute for the held-out FRS
+      check the UK leg runs. Employee contributions also count among the 21
+      calibration targets. In that run, the engines' totals came within 0.2%
+      of the ONSS figure that calibration targeted, so calibration set the
+      €20.9 billion level.
     </p>
     <p class="caveat">
       <strong>A proportionality caveat this figure needs every time it's cited.</strong>
       Belgian employee social security contributions are levied at a rate
       that's largely proportional to gross pay, so agreement this close on
       an identical population is close to what rate-times-base arithmetic on
-      the same inputs would already deliver. €643 on €20.9 billion certifies
-      concept-base alignment — the two engines agree on what counts as
-      contributable pay — and rules out implementation drift between them,
-      but it's a weak discriminator: a proportional levy has little
-      nonlinearity (thresholds, bands, means tests, caps) for two engines to
-      disagree about. Part of a sharper validation ladder has run
-      (<a class="mono" href="https://github.com/TheAxiomFoundation/axiom-rules-engine/issues/77">axiom-rules-engine#77</a>).
-      In a
+      the same inputs would already deliver. The €643 gap on €20.9 billion
+      shows that the two engines agreed on what counts as contributable pay.
+      The comparison still discriminates weakly, because a total can hide
+      offsetting record-level errors and a proportional levy has few
+      thresholds, bands, means tests or caps for two engines to disagree
+      about.
+    </p>
+    <p class="caveat">
+      In its validation ladder
+      (<a class="mono" href="https://github.com/TheAxiomFoundation/axiom-rules-engine/issues/77">axiom-rules-engine#77</a>),
+      the Axiom Foundation asks for record-by-record checks of nonlinear
+      programs and for agreement on how reforms change them. In a
       <a href="https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/reports/be-euromod-per-record-2026-07-06.md">comparison published on 6 July 2026</a>,
       the two engines' employee contributions before the work-bonus
-      reduction agreed to within 3 cents a year on all 78,479 worker records.
-      In a <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4872967008">3 July run</a>,
-      the work-bonus reduction, which tapers off as pay rises, matched by wage band under €25,000 a year. Over €25,000 the
-      engines diverged on the taper, leaving the Axiom Belgian engine's
-      total 19% short of EUROMOD's.
-      On income tax, the Axiom Belgian engine has matched EUROMOD to the
-      cent since August 2026 for controlled single-earner married couples
-      on €45,000 and €60,000
+      reduction agreed to within 3 cents a year on all 78,479 worker
+      records. The report attributed the largest difference, €0.028 a year,
+      to float32 rounding in the population pipeline.
+    </p>
+    <p class="caveat">
+      The work-bonus reduction tapers off as pay rises. In a
+      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4872967008">3 July run</a> on the pilot,
+      the two engines' reductions matched at reported precision in the two
+      wage bands under €25,000. Between €25,000 and €50,000, where the
+      reduction phases out
+      (<a class="mono" href="https://github.com/TheAxiomFoundation/rulespec-be/issues/5">rulespec-be#5</a>), the Axiom Belgian
+      engine computed less, and its €4.72 billion total came 19% short of
+      EUROMOD's €5.85 billion. In a
+      <a href="https://github.com/TheAxiomFoundation/axiom-oracles/pull/125">controlled comparison on 5 July</a>,
+      for a test single worker entered at €30,000, the Axiom Belgian
+      engine's reduction came €17.11 a year below EUROMOD's.
+    </p>
+    <p class="caveat">
+      In August 2026, the two engines computed the same 2025 income tax to
+      the cent for controlled married test couples with one earner, entered
+      at €45,000 and €60,000 a year
       (<a class="mono" href="https://github.com/TheAxiomFoundation/rulespec-be/pull/118">rulespec-be#118</a>).
-      For a couple on €30,000, the two engines come €4.73 a year apart.
-      Across the population, income tax did not match record by record in
-      the 6 July comparison. In July, both engines also scored two reforms
-      on the pilot population. For a
-      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4876019082">€1,000 rise in the tax-free amount</a>,
-      the Axiom Belgian engine's revenue loss came to 77%
-      of EUROMOD's. A wage-band breakdown put most of the gap where the
-      Axiom pilot rules left out the refundable work-bonus credit and
-      dependants' supplements. For
-      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4927290775">ending joint assessment of couples</a>,
-      the Axiom Belgian engine's revenue gain came within 8% of EUROMOD's.
-      The two runs did not model the same change: EUROMOD's version also
-      split couples for benefits, and the Axiom run used couple rules from
-      before the August fix. Both engines have run social assistance only
-      on two controlled cases with no resources, which leave its means test
-      unchecked. No record-by-record check of the work-bonus reduction or
-      of social assistance has run, and the engines have not shown
-      agreement on either reform. Until those checks run, the €643 figure
-      shows agreement on employee contributions alone.
+      For the couple entered at €30,000, both engines returned a refund, and
+      the Axiom Belgian engine's came out €4.73 larger. In rulespec-be#118,
+      the Axiom Foundation traced that gap to the same €17.11 difference in
+      the work-bonus reduction. In the 6 July comparison, the two engines'
+      income tax did not match record by record across the pilot
+      population.
+    </p>
+    <p class="caveat">
+      In July, both engines also scored two reforms, and neither pair of
+      totals matched. These totals compare the engines on the demonstration
+      population and don't estimate Belgian revenue. For a controlled single
+      worker on €50,000, both engines computed the same €204.49 annual
+      income tax cut from a
+      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4876019082">€1,000 rise in the tax-free amount</a>.
+      On 3 July, on the pilot population and excluding municipal tax, the
+      Axiom Belgian engine's revenue loss came to €514 million, 77% of
+      EUROMOD's €665 million. In the 3 July breakdown, €88.3 million of the
+      €151 million gap fell in the €15,000 to €25,000 band. There, the Axiom
+      Belgian engine's pilot rules then let the work-bonus tax credit reduce
+      tax to zero but not below it. Another €55.6 million fell above
+      €35,000, where EUROMOD applied dependants' tax-free-amount supplements
+      that those pilot rules left out.
+    </p>
+    <p class="caveat">
+      In a <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4927290775">comparison posted on 9 July</a>,
+      the Axiom Belgian engine computed a €2.56 billion rise in personal
+      income tax revenue from ending joint assessment of couples, exceeding
+      EUROMOD's €2.38 billion by less than 8%. The two runs scored different
+      changes on different households. The Axiom run covered two-adult
+      households from a rebuilt weights file, and it taxed gross earnings
+      without deducting employee contributions or standard professional
+      expenses. EUROMOD's figure compares its linked and unlinked baselines
+      on the whole pilot. Its unlinked run also separates children from
+      their parents, and a
+      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4894569251">6 July comparison</a> of the
+      two baselines valued the marital quotient and dependants' allowances
+      together at the same €2.38 billion. Unlinking also raised EUROMOD's
+      benefits by €3.8 billion, since it assessed social assistance
+      individually.
+    </p>
+    <p class="caveat">
+      In a
+      <a href="https://github.com/TheAxiomFoundation/axiom-oracles/blob/main/axiom_oracles/suites/be_social_assistance.py">paired test suite</a>,
+      both engines returned social integration income, Belgium's social
+      assistance benefit, for two controlled 2025 cases with no resources.
+      The suite supplied the monthly amounts to the Axiom Belgian engine as
+      inputs, so the comparison tested neither how that engine sets the
+      amounts nor how resources reduce them. As of November 2026, no
+      published comparison has checked the work-bonus reduction or social
+      assistance record by record on the pilot population. The €643 result
+      covers employee contributions before the work-bonus reduction.
     </p>
     <p class="research-link mono">
       <a href="/support">A foreign support is an admissible occupant of this slot — the referee prices what it costs.</a>
