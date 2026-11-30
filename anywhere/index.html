@@ -488,16 +488,16 @@
       €20.9 billion. No native Belgian microdata sits behind either number,
       so cross-engine agreement does not substitute for the held-out FRS
       check in the UK leg. Employee contributions also count among the 21
-      calibration targets. In that run, the engines' totals came within 0.2%
-      of the ONSS figure that microcosm calibrated to, so calibration set the
-      €20.9 billion level.
+      calibration targets. In the 2 July run, the engines' totals came within
+      0.2% of the 2024 figure from ONSS, Belgium's National Social Security
+      Office, that microcosm calibrated to, so calibration set the €20.9 billion level.
     </p>
     <p class="caveat">
       <strong>A proportionality caveat this figure needs every time it's cited.</strong>
-      Belgian employee social security contributions are largely
-      proportional to gross pay, so agreement this close on an identical
-      population is close to what rate-times-base arithmetic on the same
-      inputs would already deliver. The comparison discriminates
+      Before the work-bonus reduction, Belgian employee social security
+      contributions are largely proportional to gross pay, so agreement this
+      close on an identical population is close to what rate-times-base
+      arithmetic on the same inputs would already deliver. The comparison discriminates
       weakly, because a total can hide offsetting record-level errors and a
       proportional levy has few thresholds, bands, means tests or caps for
       two engines to disagree about.
@@ -512,8 +512,8 @@
       proportional levy, agreed to within 3 cents a year on all 78,479
       worker records of the same pilot population, and their weighted
       totals came the same €643 apart. The report attributed the largest
-      difference, €0.028 a year, to float32 rounding in the population
-      pipeline.
+      single-worker difference, €0.028 a year, to float32 rounding in the
+      population pipeline.
     </p>
     <p class="caveat">
       The work-bonus reduction tapers off as pay rises. In a
@@ -523,7 +523,7 @@
       reduction phases out
       (<a class="mono" href="https://github.com/TheAxiomFoundation/rulespec-be/issues/5">rulespec-be#5</a>), the Axiom Belgian
       engine computed about €1.82 billion in reductions, against EUROMOD's
-      €2.96 billion. Across the whole pilot, its €4.72 billion total came
+      €2.96 billion. Across the whole pilot, the Axiom Belgian engine's €4.72 billion total came
       19% short of EUROMOD's €5.85 billion. In a
       <a href="https://github.com/TheAxiomFoundation/axiom-oracles/pull/125">controlled comparison on 5 July</a>,
       for a test single worker entered at €30,000, the Axiom Belgian
@@ -538,13 +538,13 @@
       the Axiom Belgian engine's came out €4.73 larger. In rulespec-be#118,
       the Axiom Foundation traced that gap to the same €17.11 difference in
       the work-bonus reduction. In the comparison published on 6 July 2026,
-      the two engines' income tax did not match record by record across
-      the pilot population.
+      the two engines' income tax matched neither in total nor record by
+      record across the pilot population.
     </p>
     <p class="caveat">
       In July, the two engines also produced totals for two reform
-      comparisons, and neither pair matched. They computed these totals to
-      compare with each other, not to estimate Belgian revenue. For a controlled
+      comparisons, and neither pair matched. The engines computed these
+      totals to compare with each other, not to estimate Belgian revenue. For a controlled
       single worker on €50,000, both engines computed the same €204.49
       annual income tax cut, excluding municipal tax, from a
       <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4876019082">€1,000 rise in the tax-free amount</a>.
@@ -552,29 +552,30 @@
       Axiom Belgian engine's revenue loss came to €514 million, 77% of
       EUROMOD's €665 million. In the 3 July breakdown, €88.3 million of the
       €151 million gap fell in the €15,000 to €25,000 band. At the time, the
-      Axiom Belgian engine applied the work-bonus tax credit there only
-      until tax reached zero. Another €55.6 million fell above
+      Axiom Belgian engine applied the work-bonus tax credit only until tax
+      reached zero, while EUROMOD refunded the rest. Another €55.6 million fell above
       €35,000, where EUROMOD applied dependants' tax-free-amount supplements
       and the Axiom Belgian engine did not.
     </p>
     <p class="caveat">
       In a <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4927290775">comparison posted on 9 July</a>,
-      the two engines scored different changes on different households.
+      the two engines scored different changes on different sets of households.
       The Axiom Belgian engine computed a €2.56 billion annual rise in
       personal income tax revenue from ending joint assessment of couples.
       EUROMOD computed a €2.38 billion annual rise in that revenue from
-      unlinking all tax-benefit units. The Axiom Belgian engine compared joint and individual
+      unlinking all tax-benefit units, so that each person is assessed alone. The Axiom Belgian engine compared joint and individual
       assessment within the same tax calculation, with a flat 7% municipal
       tax, and taxed gross earnings without deducting employee contributions
-      or standard professional expenses. That run covered the
-      pilot's two-adult households, with weights from a rebuilt file, and
-      left out 79 of 32,728 sample couples who had no weight after the
+      or standard professional expenses. The Axiom Belgian engine's run covered the
+      pilot's two-adult households, with weights from a
+      <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4910683170">rebuilt file</a>, and
+      left out 79 of 32,728 sample couples, which had no weight after the
       rebuild. EUROMOD's €2.38 billion is the difference between its linked
-      and unlinked runs on the whole pilot. The unlinked run also separates
+      and unlinked runs on the whole pilot. The unlinked run separates
       children from their parents, and a
       <a href="https://github.com/PolicyEngine/microcosm/issues/259#issuecomment-4894569251">comment posted on 6 July</a>
-      valued the marital quotient and dependants' allowances together at the
-      same €2.38 billion. In the unlinked run, EUROMOD assessed social
+      also valued the marital quotient and dependants' allowances together at
+      €2.38 billion. In the unlinked run, EUROMOD assessed social
       assistance individually, so it also computed €3.8 billion more in
       benefits.
     </p>
@@ -585,9 +586,10 @@
       assistance benefit, for two controlled 2025 cases with no resources.
       The suite supplied the monthly amounts to the Axiom Belgian engine as
       inputs, so the two cases test neither how that engine sets the
-      amounts nor how resources reduce them. A November 2026 source review found
-      no published comparison that checks the work-bonus reduction or social
-      assistance record by record on the pilot population. The €643 result
+      amounts nor how resources reduce them. A November 2026 search of
+      public repositories and issue threads found no published comparison
+      that checks the work-bonus reduction or social assistance record by
+      record on the pilot population. The €643 result
       covers employee contributions before the work-bonus reduction.
     </p>
     <p class="research-link mono">
