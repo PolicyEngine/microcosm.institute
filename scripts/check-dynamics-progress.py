@@ -1,12 +1,34 @@
-"""Check the progress page offline with Python Playwright and Chromium."""
+"""Check the Dynamics progress page (dynamics/progress.html).
+
+StaticPageTest reads the file with the standard library alone. ProgressPageTest
+loads the page in headless Chromium through Python Playwright, answering or
+refusing every request itself, so it needs no network; it is skipped when
+Playwright is not installed. Nothing runs this file automatically: the site has
+no CI. Run it from the repository root before changing the page:
+
+    python3 scripts/check-dynamics-progress.py
+    uv run --with playwright python -m playwright install chromium
+    uv run --with playwright python scripts/check-dynamics-progress.py
+
+The first command runs the static checks and skips the browser checks; the
+last runs both. CHROMIUM_EXECUTABLE names a Chromium binary to use instead of
+Playwright's. Set PROGRESS_JSON and SCORECARD_JSON to local copies of
+upstream's docs/progress/progress.json and scorecard.json to check that the
+baked copies equal them.
+"""
 
 import json
 import os
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # StaticPageTest still runs.
+    sync_playwright = None
 
 PAGE_URL = "https://microcosm.institute/dynamics/progress"
 UPSTREAM = "https://raw.githubusercontent.com/PolicyEngine/microcosm-dynamics/master/docs/progress"
@@ -17,14 +39,121 @@ HTML = (Path(__file__).resolve().parents[1] / "dynamics/progress.html").read_tex
 )
 
 
+UPSTREAM_DOCS = "https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/"
+NOTE_LINK = re.compile(r"\[([^\]]+)\]\(([^()\s]+)\)")
+COPY_SELECTORS = {
+    "lede": "#lede-campaign",
+    "built": "#built-note",
+    "source": "#snapshot-source",
+    "milestones": "#milestones-heading",
+}
+
+
+def baked_literal(name):
+    return re.search(rf"^  var {name} = (.*);$", HTML, re.MULTILINE)[1]
+
+
 def baked(name):
-    literal = re.search(rf"^  var {name} = (.*);$", HTML, re.MULTILINE)[1]
-    return json.loads(literal)
+    return json.loads(baked_literal(name))
+
+
+def copy_stopped():
+    """COPY.stopped's string fields, read from the page's script."""
+    block = re.search(r"^    stopped: \{\n(.*?)\n    \},?$", HTML, re.MULTILINE | re.DOTALL)[1]
+    return dict(re.findall(r'^      (\w+): "([^"\\]*)",?$', block, re.MULTILINE))
+
+
+class StaticElement(HTMLParser):
+    """Text and link targets of the first element with a given id."""
+
+    def __init__(self, element_id):
+        super().__init__(convert_charrefs=True)
+        self.element_id = element_id
+        self.depth = 0
+        self.parts = []
+        self.hrefs = []
+        self.found = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if self.depth:
+            self.depth += 1
+            if tag == "a":
+                self.hrefs.append(attrs.get("href"))
+        elif attrs.get("id") == self.element_id and not self.found:
+            self.depth = 1
+            self.found = True
+
+    def handle_endtag(self, tag):
+        if self.depth:
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.depth:
+            self.parts.append(data)
+
+    @property
+    def text(self):
+        return " ".join("".join(self.parts).split())
+
+
+def static(element_id):
+    parser = StaticElement(element_id)
+    parser.feed(HTML)
+    if not parser.found:
+        raise AssertionError(f"no element with id {element_id!r}")
+    return parser
+
+
+class StaticPageTest(unittest.TestCase):
+    def test_baked_blobs_cannot_end_the_inline_script(self):
+        for name in ("BAKED", "BAKED_SCORECARD"):
+            self.assertIsNone(
+                re.search(r"</script|<!--", baked_literal(name), re.IGNORECASE), name
+            )
+
+    def test_static_notice_equals_the_baked_note(self):
+        note = baked("BAKED")["archived"]["note"]
+        notice = static("archived-text")
+        self.assertEqual(
+            notice.text, "Historical snapshot. " + NOTE_LINK.sub(r"\1", note)
+        )
+        # Every link in today's note is relative, so the page resolves it
+        # against upstream's docs/ folder (noteHref).
+        self.assertEqual(
+            notice.hrefs,
+            [urljoin(UPSTREAM_DOCS, target) for _, target in NOTE_LINK.findall(note)],
+        )
+
+    def test_static_copy_equals_copy_stopped(self):
+        copy = copy_stopped()
+        self.assertEqual(set(COPY_SELECTORS) | {"forecast"}, set(copy))
+        for field, selector in COPY_SELECTORS.items():
+            self.assertEqual(static(selector[1:]).text, copy[field], field)
+
+    def test_static_as_of_line_gives_the_baked_date(self):
+        self.assertEqual(
+            static("asof").text,
+            f"Snapshot of {baked('BAKED')['as_of'][:10]} (UTC).",
+        )
+
+    def test_baked_copies_equal_upstream_when_given(self):
+        checked = 0
+        for name, variable in (("BAKED", "PROGRESS_JSON"), ("BAKED_SCORECARD", "SCORECARD_JSON")):
+            path = os.getenv(variable)
+            if path:
+                upstream = json.loads(Path(path).read_text(encoding="utf-8"))
+                self.assertEqual(baked(name), upstream, name)
+                checked += 1
+        if not checked:
+            self.skipTest("set PROGRESS_JSON or SCORECARD_JSON to compare with upstream")
 
 
 class ProgressPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if sync_playwright is None:
+            raise unittest.SkipTest("Playwright is not installed")
         playwright = sync_playwright().start()
         cls.addClassCleanup(playwright.stop)
         cls.browser = playwright.chromium.launch(
@@ -67,11 +196,23 @@ class ProgressPageTest(unittest.TestCase):
             "#lede-campaign",
             "#built-note",
             "#snapshot-source",
+            "#milestones-heading",
         ):
             self.assertEqual(
                 baked_page.locator(selector).inner_text(),
                 static_page.locator(selector).inner_text(),
             )
+        self.assertEqual(
+            baked_page.locator("#archived-text a").evaluate_all(
+                "links => links.map(a => a.href)"
+            ),
+            static_page.locator("#archived-text a").evaluate_all(
+                "links => links.map(a => a.href)"
+            ),
+        )
+        self.assertIn(
+            ", as of the snapshot.", baked_page.locator("#forecast-note").inner_text()
+        )
         progress_date = baked("BAKED")["as_of"][:10]
         scorecard_date = baked("BAKED_SCORECARD")["as_of"][:10]
         self.assertEqual(
@@ -132,10 +273,22 @@ class ProgressPageTest(unittest.TestCase):
         self.assertEqual(page.locator(".live-dot").count(), 1)
         self.assertIn("campaign running", page.locator("#lede-campaign").inner_text())
         self.assertIn("repository today", page.locator("#built-note").inner_text())
+        self.assertEqual(
+            page.locator("#milestones-heading").inner_text(), "Recent milestones"
+        )
+        self.assertTrue(
+            page.locator("#forecast-note")
+            .inner_text()
+            .endswith("the ledger records every revision with its reasons.")
+        )
         self.assertTrue(page.locator("#scorecard-section").is_visible())
         self.assertFalse(page.locator("#scorecard-asof").is_visible())
 
     def test_incomplete_fetches_preserve_the_baked_sections(self):
+        # The fetched progress has no links, so render() throws at
+        # data.links.forEach after rewriting the sections above it. The fetch
+        # chain's .catch then renders BAKED again, and this test checks that
+        # every section comes back as baked.
         progress = baked("BAKED")
         del progress["archived"], progress["links"]
         progress["as_of"] = "2026-09-10"

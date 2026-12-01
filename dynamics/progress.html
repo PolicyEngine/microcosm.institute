@@ -90,7 +90,8 @@
     <p class="strategy-crumb"><a href="/papers">strategies</a> / <a href="/dynamics">dynamics</a> / progress</p>
     <p class="eyebrow">strategy 06 · dynamics · development</p>
     <h1>Progress.</h1>
-    <!-- The script sets #lede-campaign and #built-note from progress.json's
+    <!-- The script sets #lede-campaign, #built-note, #snapshot-source and
+         #milestones-heading, and ends #forecast-note, from progress.json's
          archived note (COPY in the script). Keep this static wording equal
          to COPY.stopped, which readers without JavaScript see. -->
     <p class="progress-lede">
@@ -169,7 +170,7 @@
   </section>
 
   <section class="progress-section">
-    <h2>Recent milestones</h2>
+    <h2 id="milestones-heading">Milestones</h2>
     <ul class="milestone-feed" id="milestones"></ul>
   </section>
 
@@ -181,7 +182,7 @@
       adjudication step where audits disagree, and a correction sweep whose
       output is folded into the governing ledger. Q5 documents are annotated
       by two independent lanes and sealed only by a reconciliation of both.
-      <span id="snapshot-source">The source for this campaign snapshot is the</span>
+      <span id="snapshot-source">The data comes from the</span>
       <a href="https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/progress/progress.json">committed
       snapshot</a> in the microcosm-dynamics repository.
     </div>
@@ -229,12 +230,16 @@
     stopped: {
       lede: "this page records the verification campaign that ran on top of them",
       built: "Complete and in the repository as of the snapshot; the campaign below was the verification layer on top.",
-      source: "The source for this campaign snapshot is the"
+      source: "The data comes from the",
+      forecast: ", as of the snapshot. Dates are point-in-time forecasts, not commitments.",
+      milestones: "Milestones"
     },
     running: {
       lede: "this page tracks the verification campaign running on top of them",
       built: "Complete and in the repository today; the campaign below is the verification layer on top.",
-      source: "This page reads its data live from the"
+      source: "This page reads its data live from the",
+      forecast: ". Dates are point-in-time forecasts, not commitments; the ledger records every revision with its reasons.",
+      milestones: "Recent milestones"
     }
   };
 
@@ -246,7 +251,10 @@
   // against docs/ on GitHub and must stay inside the repository.
   var UPSTREAM_DOCS =
     "https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/";
-  var LINK_HOSTS = ["microcosm.institute", "policyengine.org", "www.policyengine.org"];
+  var LINK_HOSTS = [
+    "microcosm.institute", "www.microcosm.institute",
+    "policyengine.org", "www.policyengine.org"
+  ];
 
   function noteHref(target) {
     if (target.startsWith("<") && target.endsWith(">")) target = target.slice(1, -1);
@@ -306,6 +314,7 @@
     document.getElementById("lede-campaign").textContent = copy.lede;
     document.getElementById("built-note").textContent = copy.built;
     document.getElementById("snapshot-source").textContent = copy.source;
+    document.getElementById("milestones-heading").textContent = copy.milestones;
 
     // A stopped campaign gets no live dot and no "Live" wording, even when
     // the data comes fresh from the repository.
@@ -366,9 +375,7 @@
     var fc = data.forecast;
     document.getElementById("forecast-note").textContent =
       "From the pre-registered timeline ledger, entry " + fc.ledger_entry +
-      " (registered " + fc.registered_at + "). Dates are point-in-time " +
-      "forecasts, not commitments; the ledger records every revision with " +
-      "its reasons.";
+      " (registered " + fc.registered_at + ")" + copy.forecast;
     var rows = document.getElementById("forecast-rows");
     rows.textContent = "";
     var gating = document.getElementById("forecast-gating");
