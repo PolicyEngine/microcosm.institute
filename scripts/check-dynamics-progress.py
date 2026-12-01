@@ -6,15 +6,15 @@ refusing every request itself, so it needs no network; it is skipped when
 Playwright is not installed. Nothing runs this file automatically: the site has
 no CI. Run it from the repository root before changing the page:
 
-    python3 scripts/check-dynamics-progress.py
+    python3 scripts/check-dynamics-progress.py StaticPageTest
     uv run --with playwright python -m playwright install chromium
     uv run --with playwright python scripts/check-dynamics-progress.py
 
-The first command runs the static checks and skips the browser checks; the
-last runs both. CHROMIUM_EXECUTABLE names a Chromium binary to use instead of
-Playwright's. Set PROGRESS_JSON and SCORECARD_JSON to local copies of
-upstream's docs/progress/progress.json and scorecard.json to check that the
-baked copies equal them.
+The first command runs only the static checks; the last runs both.
+CHROMIUM_EXECUTABLE names a Chromium binary to use instead of Playwright's.
+Set PROGRESS_JSON and SCORECARD_JSON to local copies of upstream's
+docs/progress/progress.json and scorecard.json to check that the baked copies
+equal them.
 """
 
 import json
@@ -39,8 +39,15 @@ HTML = (Path(__file__).resolve().parents[1] / "dynamics/progress.html").read_tex
 )
 
 
-UPSTREAM_DOCS = "https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/"
+# The base the page's noteHref resolves relative note targets against.
+UPSTREAM_DOCS = re.search(r'var UPSTREAM_DOCS =\s*"([^"]+)";', HTML)[1]
 NOTE_LINK = re.compile(r"\[([^\]]+)\]\(([^()\s]+)\)")
+FORECAST_ENDINGS = {
+    "stopped": ", as of the snapshot. Dates are point-in-time forecasts, not commitments.",
+    # master's wording, which the running state keeps
+    "running": ". Dates are point-in-time forecasts, not commitments; the ledger"
+    " records every revision with its reasons.",
+}
 COPY_SELECTORS = {
     "lede": "#lede-campaign",
     "built": "#built-note",
@@ -57,21 +64,33 @@ def baked(name):
     return json.loads(baked_literal(name))
 
 
-def copy_stopped():
-    """COPY.stopped's string fields, read from the page's script."""
-    block = re.search(r"^    stopped: \{\n(.*?)\n    \},?$", HTML, re.MULTILINE | re.DOTALL)[1]
+def copy_state(state):
+    """COPY[state]'s string fields, read from the page's script."""
+    block = re.search(
+        rf"^    {state}: \{{\n(.*?)\n    \}},?$", HTML, re.MULTILINE | re.DOTALL
+    )[1]
     return dict(re.findall(r'^      (\w+): "([^"\\]*)",?$', block, re.MULTILINE))
 
 
+def forecast_note(state):
+    """The forecast note the page should render from the baked forecast."""
+    forecast = baked("BAKED")["forecast"]
+    return (
+        f"From the pre-registered timeline ledger, entry {forecast['ledger_entry']}"
+        f" (registered {forecast['registered_at']}){FORECAST_ENDINGS[state]}"
+    )
+
+
 class StaticElement(HTMLParser):
-    """Text and link targets of the first element with a given id."""
+    """Text and (label, target) links of the first element with a given id."""
 
     def __init__(self, element_id):
         super().__init__(convert_charrefs=True)
         self.element_id = element_id
         self.depth = 0
         self.parts = []
-        self.hrefs = []
+        self.links = []
+        self.anchor = None
         self.found = False
 
     def handle_starttag(self, tag, attrs):
@@ -79,7 +98,7 @@ class StaticElement(HTMLParser):
         if self.depth:
             self.depth += 1
             if tag == "a":
-                self.hrefs.append(attrs.get("href"))
+                self.anchor = (attrs.get("href"), [])
         elif attrs.get("id") == self.element_id and not self.found:
             self.depth = 1
             self.found = True
@@ -87,10 +106,16 @@ class StaticElement(HTMLParser):
     def handle_endtag(self, tag):
         if self.depth:
             self.depth -= 1
+            if tag == "a" and self.anchor:
+                href, parts = self.anchor
+                self.links.append((" ".join("".join(parts).split()), href))
+                self.anchor = None
 
     def handle_data(self, data):
         if self.depth:
             self.parts.append(data)
+            if self.anchor:
+                self.anchor[1].append(data)
 
     @property
     def text(self):
@@ -106,11 +131,14 @@ def static(element_id):
 
 
 class StaticPageTest(unittest.TestCase):
-    def test_baked_blobs_cannot_end_the_inline_script(self):
+    def test_baked_blobs_parse_and_cannot_end_the_inline_script(self):
         for name in ("BAKED", "BAKED_SCORECARD"):
             self.assertIsNone(
                 re.search(r"</script|<!--", baked_literal(name), re.IGNORECASE), name
             )
+            value = baked(name)
+            self.assertIsInstance(value, dict, name)
+            self.assertTrue(value.get("as_of"), name)
 
     def test_static_notice_equals_the_baked_note(self):
         note = baked("BAKED")["archived"]["note"]
@@ -119,17 +147,27 @@ class StaticPageTest(unittest.TestCase):
             notice.text, "Historical snapshot. " + NOTE_LINK.sub(r"\1", note)
         )
         # Every link in today's note is relative, so the page resolves it
-        # against upstream's docs/ folder (noteHref).
+        # against upstream's docs/ folder (noteHref); each label keeps its link.
+        self.assertTrue(NOTE_LINK.findall(note))
         self.assertEqual(
-            notice.hrefs,
-            [urljoin(UPSTREAM_DOCS, target) for _, target in NOTE_LINK.findall(note)],
+            notice.links,
+            [
+                (label, urljoin(UPSTREAM_DOCS, target))
+                for label, target in NOTE_LINK.findall(note)
+            ],
         )
 
     def test_static_copy_equals_copy_stopped(self):
-        copy = copy_stopped()
+        copy = copy_state("stopped")
         self.assertEqual(set(COPY_SELECTORS) | {"forecast"}, set(copy))
         for field, selector in COPY_SELECTORS.items():
             self.assertEqual(static(selector[1:]).text, copy[field], field)
+
+    def test_forecast_note_endings_and_its_empty_static_target(self):
+        for state, ending in FORECAST_ENDINGS.items():
+            self.assertEqual(copy_state(state)["forecast"], ending, state)
+        self.assertEqual(copy_state("running")["milestones"], "Recent milestones")
+        self.assertEqual(static("forecast-note").text, "")
 
     def test_static_as_of_line_gives_the_baked_date(self):
         self.assertEqual(
@@ -139,14 +177,19 @@ class StaticPageTest(unittest.TestCase):
 
     def test_baked_copies_equal_upstream_when_given(self):
         checked = 0
-        for name, variable in (("BAKED", "PROGRESS_JSON"), ("BAKED_SCORECARD", "SCORECARD_JSON")):
+        for name, variable in (
+            ("BAKED", "PROGRESS_JSON"),
+            ("BAKED_SCORECARD", "SCORECARD_JSON"),
+        ):
             path = os.getenv(variable)
             if path:
                 upstream = json.loads(Path(path).read_text(encoding="utf-8"))
                 self.assertEqual(baked(name), upstream, name)
                 checked += 1
         if not checked:
-            self.skipTest("set PROGRESS_JSON or SCORECARD_JSON to compare with upstream")
+            self.skipTest(
+                "set PROGRESS_JSON or SCORECARD_JSON to compare with upstream"
+            )
 
 
 class ProgressPageTest(unittest.TestCase):
@@ -202,16 +245,13 @@ class ProgressPageTest(unittest.TestCase):
                 baked_page.locator(selector).inner_text(),
                 static_page.locator(selector).inner_text(),
             )
+        links = "links => links.map(a => [a.textContent, a.href])"
         self.assertEqual(
-            baked_page.locator("#archived-text a").evaluate_all(
-                "links => links.map(a => a.href)"
-            ),
-            static_page.locator("#archived-text a").evaluate_all(
-                "links => links.map(a => a.href)"
-            ),
+            baked_page.locator("#archived-text a").evaluate_all(links),
+            static_page.locator("#archived-text a").evaluate_all(links),
         )
-        self.assertIn(
-            ", as of the snapshot.", baked_page.locator("#forecast-note").inner_text()
+        self.assertEqual(
+            baked_page.locator("#forecast-note").inner_text(), forecast_note("stopped")
         )
         progress_date = baked("BAKED")["as_of"][:10]
         scorecard_date = baked("BAKED_SCORECARD")["as_of"][:10]
@@ -276,10 +316,8 @@ class ProgressPageTest(unittest.TestCase):
         self.assertEqual(
             page.locator("#milestones-heading").inner_text(), "Recent milestones"
         )
-        self.assertTrue(
-            page.locator("#forecast-note")
-            .inner_text()
-            .endswith("the ledger records every revision with its reasons.")
+        self.assertEqual(
+            page.locator("#forecast-note").inner_text(), forecast_note("running")
         )
         self.assertTrue(page.locator("#scorecard-section").is_visible())
         self.assertFalse(page.locator("#scorecard-asof").is_visible())

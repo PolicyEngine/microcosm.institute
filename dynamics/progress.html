@@ -91,9 +91,10 @@
     <p class="eyebrow">strategy 06 · dynamics · development</p>
     <h1>Progress.</h1>
     <!-- The script sets #lede-campaign, #built-note, #snapshot-source and
-         #milestones-heading, and ends #forecast-note, from progress.json's
-         archived note (COPY in the script). Keep this static wording equal
-         to COPY.stopped, which readers without JavaScript see. -->
+         #milestones-heading from progress.json's archived note (COPY in the
+         script). Keep this static wording equal to COPY.stopped, which
+         readers without JavaScript see. #forecast-note starts empty: only
+         the script writes it, ending it with COPY's forecast field. -->
     <p class="progress-lede">
       Dynamics builds Social Security earnings histories from the PSID, and
       the corrected series is only as credible as the reading of the source
@@ -182,7 +183,7 @@
       adjudication step where audits disagree, and a correction sweep whose
       output is folded into the governing ledger. Q5 documents are annotated
       by two independent lanes and sealed only by a reconciliation of both.
-      <span id="snapshot-source">The data comes from the</span>
+      <span id="snapshot-source">The campaign summary comes from the</span>
       <a href="https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/progress/progress.json">committed
       snapshot</a> in the microcosm-dynamics repository.
     </div>
@@ -226,11 +227,12 @@
 
   // Framing copy for the two states of progress.json. The static HTML
   // carries COPY.stopped for readers without JavaScript; keep them equal.
+  // Only the script writes the forecast note, so its field has no static copy.
   var COPY = {
     stopped: {
       lede: "this page records the verification campaign that ran on top of them",
       built: "Complete and in the repository as of the snapshot; the campaign below was the verification layer on top.",
-      source: "The data comes from the",
+      source: "The campaign summary comes from the",
       forecast: ", as of the snapshot. Dates are point-in-time forecasts, not commitments.",
       milestones: "Milestones"
     },
