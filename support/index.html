@@ -71,30 +71,32 @@
     <div class="metrics">
       <div class="metric">
         <span class="metric-label mono">the zero mass</span>
-        <span class="metric-val">0.6pp<span class="metric-vs">vs 4.4pp ungated</span></span>
+        <span class="metric-val">0.6pp<span class="metric-vs">vs 7.2pp with gates off</span></span>
         <span class="metric-note">dividend zero-share error; 25–84pp for linear and Gaussian baselines</span>
       </div>
       <div class="metric">
         <span class="metric-label mono">dependence between filled variables</span>
-        <span class="metric-val">5.8<span class="metric-vs">AUC points</span></span>
+        <span class="metric-val">4.9–5.8<span class="metric-vs">AUC points</span></span>
         <span class="metric-note">cost of independent draws on a four-part balance-sheet identity</span>
       </div>
       <div class="metric">
         <span class="metric-label mono">the survey design</span>
-        <span class="metric-val">6×<span class="metric-vs">worse Wasserstein-1 unweighted</span></span>
-        <span class="metric-note">within-SCF net worth; population-view p99 inflated 1.9–2.3×</span>
+        <span class="metric-val">4.3–6.1×<span class="metric-vs">worse Wasserstein-1 unweighted</span></span>
+        <span class="metric-note">within-SCF net worth, two SCF waves; population-view p99 inflated 1.8–2.3×</span>
       </div>
       <div class="metric">
         <span class="metric-label mono">the extreme tail</span>
-        <span class="metric-val">0.70–0.81<span class="metric-vs">forest p99 ratio; donation ≈1</span></span>
-        <span class="metric-note">the axis where donation methods beat conditional draws — kept on the scoreboard</span>
+        <span class="metric-val">0.63–0.77<span class="metric-vs">forest p99 ratio, CPS receivers</span></span>
+        <span class="metric-note">1.01–1.11 with SCF households as receivers — kept on the scoreboard</span>
       </div>
     </div>
     <p class="caveat">
       <span class="mono">All figures from the imputation paper's committed experiment runs (draft; regenerates from run configs).</span>
-      The fourth row is a limit of the current method, not a win: forest draws
-      do not extrapolate beyond training support, so donation-based methods
-      hold the extreme tail better.
+      The fourth row measures the receiver file as well as the method. The CPS
+      receivers' 99th percentile of income is 0.53 to 0.58 of the SCF's, so a
+      method that conditions on income gives them a lower net-worth tail; with
+      SCF households as receivers, the same fits put it 1 to 11 percent above the
+      holdout's.
     </p>
   </section>
 
@@ -230,8 +232,9 @@
       </p>
       <p>
         Hot-deck matching is a genuine near-peer — its classifier AUC (0.768)
-        sits almost on top of the candidate's (0.761), and its donated values
-        hold the extreme tail better than any conditional method. Ordinary
+        sits almost on top of the candidate's (0.761), and at production scale
+        its imputed 99th percentile falls about as far short of the holdout's
+        (0.75 against 0.77). Ordinary
         least squares collapses both failure axes at once: 84 points of
         dividend zero-share error, and a reweighting stress test shows it
         understating the truth's tail exposure by factors of 7 to 11 — missing

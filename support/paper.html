@@ -6,7 +6,7 @@
 <title>Imputation paper — microcosm</title>
 <meta name="description" content="Weight-aware imputation for policy microsimulation: a regime-gated, chained, weighted-bootstrap quantile-regression-forest estimator, benchmarked against unweighted and weighted QRF, OLS, linear quantile regression, and hot-deck matching." />
 <meta property="og:title" content="Weight-aware imputation for policy microsimulation" />
-<meta property="og:description" content="A PolicyEngine paper: weighting is the whole effect. Ablations isolate the weighted-bootstrap, regime-gating, and chaining design choices under a population-view scoring harness." />
+<meta property="og:description" content="A PolicyEngine paper: of the estimator's design choices, weighting has the largest effect. Ablations isolate the weighted-bootstrap, regime-gating, and chaining design choices under a population-view scoring harness." />
 <meta property="og:type" content="article" />
 <link rel="icon" type="image/svg+xml" href="/assets/microcosm-operator.svg" />
 <meta name="theme-color" content="#F6FAF7" />
@@ -48,8 +48,7 @@
       gains to each design choice under a population-view scoring harness.
     </p>
     <div class="hero-cta reveal" style="--d:3">
-      <a class="btn btn-primary" href="#web">Read on the web</a>
-      <a class="btn btn-ghost" href="https://raw.githubusercontent.com/PolicyEngine/imputation-paper/main/paper/main.pdf">Download PDF</a>
+      <a class="btn btn-primary" href="https://raw.githubusercontent.com/PolicyEngine/imputation-paper/main/paper/main.pdf">Read the current draft (PDF)</a>
       <a class="btn btn-ghost" href="https://github.com/PolicyEngine/imputation-paper">Repository</a>
       <a class="btn btn-ghost" href="/support">Strategy page</a>
     </div>
@@ -60,11 +59,11 @@
       </div>
       <div>
         <dt class="mono">headline finding</dt>
-        <dd>Weighting is the whole effect: the unweighted ablation posts 6× worse Wasserstein-1 on the within-SCF wealth task, and inflates the population-view holdout's tail (q99 ratio 1.9–2.3×) even where marginal geometry metrics see a tie.</dd>
+        <dd>Weighting has the largest effect of the estimator's design choices. On two SCF waves, fitting without weights is 4.3 to 6.1 times worse on net-worth fit and yields a 99th percentile 1.8 to 2.3 times the holdout's, which the joint metrics miss.</dd>
       </div>
       <div>
         <dt class="mono">scope</dt>
-        <dd>21 pages. Committed run artifacts back every number; the one remaining TODO before submission is the funding statement.</dd>
+        <dd>The PDF link serves the current draft from the repository's main branch. Committed run artifacts back every number.</dd>
       </div>
     </dl>
   </section>
@@ -73,11 +72,15 @@
     <div class="paper-viewer-head">
       <div>
         <span class="kicker mono">paper</span>
-        <h2 id="web-paper-title">Web paper</h2>
+        <h2 id="web-paper-title">Reading the paper</h2>
       </div>
-      <a class="btn btn-ghost" href="/support/web">Open full page</a>
     </div>
-    <iframe class="paper-frame" src="/support/web" title="Weight-aware imputation for policy microsimulation"></iframe>
+    <p>
+      The <a href="https://raw.githubusercontent.com/PolicyEngine/imputation-paper/main/paper/main.pdf">PDF</a> is the current draft. An HTML version of an
+      earlier draft stays at <a href="/support/web">/support/web</a>. It
+      predates the second SCF wave and later revisions, so take figures from
+      the PDF.
+    </p>
   </section>
 </main>
 
