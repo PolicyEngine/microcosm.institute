@@ -233,7 +233,7 @@
         committed runs:
       </p>
       <p>
-        Hot-deck matching is a genuine near-peer on the classifier: at
+        The nearest-neighbour hot deck is a genuine near-peer on the classifier: at
         production scale on the 2022 wave, its AUC (0.768) sits almost on top
         of the candidate's (0.761). Its tail is less steady. On that wave its
         imputed 99th percentile is 0.75 of the holdout's, against the
@@ -260,8 +260,8 @@
     </div>
     <figure class="diagram-figure">
       <svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="support-auc-title support-auc-desc">
-        <title id="support-auc-title">Classifier AUC at production scale, 2022 wave: candidate vs. hot-deck vs. an unconditional weighted draw</title>
-        <desc id="support-auc-desc">Bar chart of classifier two-sample-test AUC in the paper's 2022 production-scale experiment, scaled from 0.5 (chance: indistinguishable from the holdout) to 1.0 (perfectly separable, a failure). The current method as shipped scores 0.761 AUC, a figure that includes the failure of its net-worth sign gate on most splits; hot-deck statistical matching scores 0.768 — a near-peer, essentially tied. An unconditional weighted draw that discards every predictor scores 0.968 AUC — caught almost perfectly by the classifier despite competitive marginal-fit numbers.</desc>
+        <title id="support-auc-title">Classifier AUC at production scale, 2022 wave: candidate vs. the nearest-neighbour hot deck vs. an unconditional weighted draw</title>
+        <desc id="support-auc-desc">Bar chart of classifier two-sample-test AUC in the paper's 2022 production-scale experiment, scaled from 0.5 (chance: indistinguishable from the holdout) to 1.0 (perfectly separable, a failure). The current method as shipped scores 0.761 AUC, a figure that includes the failure of its net-worth sign gate on most splits; the nearest-neighbour hot deck scores 0.768 — a near-peer, essentially tied. An unconditional weighted draw that discards every predictor scores 0.968 AUC — caught almost perfectly by the classifier despite competitive marginal-fit numbers.</desc>
 
         <!-- axis: 0.5 (left, indistinguishable) to 1.0 (right, perfectly separable) -->
         <!-- plot area x: 190 to 750 (560px span, 0.5 AUC units -> 1120px/unit) -->
@@ -280,7 +280,7 @@
         <text class="dg-value" x="490" y="41" style="font-size:12.5px;">0.761</text>
 
         <!-- bar: hot-deck, 0.768 AUC -> width = (0.768-0.5)*1120 = 300.2 -->
-        <text class="dg-title" x="0" y="74" style="font-size:12.5px;">hot-deck matching</text>
+        <text class="dg-title" x="0" y="74" style="font-size:12.5px;">nearest-neighbour hot deck</text>
         <rect class="dg-bar-compare" x="190" y="62" width="300.2" height="20" rx="2"/>
         <text class="dg-value" x="498" y="77" style="font-size:12.5px;">0.768</text>
 
@@ -293,7 +293,7 @@
         <text class="dg-kicker" x="190" y="176" text-anchor="middle">0.5 = chance</text>
       </svg>
       <figcaption>
-        Classifier two-sample-test AUC in the 2022 production-scale experiment (lower is better; 0.5 is chance, indistinguishable from the holdout). Hot-deck statistical matching (0.768) is a genuine near-peer to the current method as shipped (0.761), whose figure includes the failure of its net-worth sign gate on most splits; with net worth derived from its imputed components it scores 0.744. An unconditional weighted draw that discards every predictor (0.968) is caught by the classifier despite a similar energy distance. The harness also scores uncapped tail metrics, because all three joint metrics missed the unweighted fit's inflated tail.
+        Classifier two-sample-test AUC in the 2022 production-scale experiment (lower is better; 0.5 is chance, indistinguishable from the holdout). The nearest-neighbour hot deck (0.768) is a genuine near-peer to the current method as shipped (0.761), whose figure includes the failure of its net-worth sign gate on most splits; with net worth derived from its imputed components it scores 0.744. An unconditional weighted draw that discards every predictor (0.968) is caught by the classifier despite a similar energy distance. The harness also scores uncapped tail metrics, because all three joint metrics missed the unweighted fit's inflated tail.
       </figcaption>
     </figure>
   </section>
