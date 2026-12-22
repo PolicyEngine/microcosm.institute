@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "releases": {
+    "microcosm-us-2024-local": {
+      "current": "populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z",
+      "builds": {
+        "populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z": {
+          "published_at": "2026-10-18T18:35:46+00:00",
+          "withdrawn": false
+        }
+      }
+    }
+  }
+}

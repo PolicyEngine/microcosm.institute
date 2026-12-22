@@ -1,0 +1,9 @@
+{
+  "dataset": {
+    "households": 1586908
+  },
+  "calibration": {
+    "n_targets": 4765,
+    "fraction_within_10pct": 0.9608
+  }
+}
