@@ -150,12 +150,10 @@ test("the local-area row stays hidden when its build manifest cannot be read", a
     unreadablePaths: [LOCAL_BUILD_FOLDER + "build_manifest.json"],
   });
 
-  // The row found its build and read its release manifest before hiding.
-  assert.ok(
-    page.requestedUrls.includes(
-      REPOSITORY_FILES + LOCAL_BUILD_FOLDER + "release_manifest.json"
-    )
-  );
+  // The row found its build and requested both manifests before hiding.
+  const buildFolderUrl = REPOSITORY_FILES + LOCAL_BUILD_FOLDER;
+  assert.ok(page.requestedUrls.includes(buildFolderUrl + "release_manifest.json"));
+  assert.ok(page.requestedUrls.includes(buildFolderUrl + "build_manifest.json"));
   assert.equal(page.elements["release-row-local"].hidden, true);
   assert.equal(page.elements["release-local-note"].hidden, true);
 });
