@@ -1,9 +1,9 @@
-// Live release strip. Reads the populace-us release registry (Hugging Face)
-// and the policyengine.py bundle manifest. Each row stays hidden unless its
-// source loads — the strip renders real registry data or nothing. Which
-// builds the latest and local rows show, and where their files are, comes
-// from us-releases.js: releases.json where the repository has one, else
-// latest.json and the -acs-local- tags.
+// Live release strip. Reads the populace-us release registry and its builds'
+// manifests (Hugging Face), and the policyengine.py bundle manifest. Each row
+// stays hidden unless its sources load — the strip renders real registry
+// data or nothing. Which builds the latest and local rows show, and where
+// their files are, comes from us-releases.js: releases.json where the
+// repository has one, else latest.json and the -acs-local- tags.
 (async () => {
   const PY_MANIFEST =
     "https://raw.githubusercontent.com/PolicyEngine/policyengine.py/main/src/policyengine/data/bundle/manifest.json";
@@ -59,16 +59,19 @@
   } catch (_) {} })();
 
   // Local-area (non-default) row. Same cannot-go-stale contract as the rows
-  // above: find the local-area build, then read its published manifests. If
-  // no local build is published, or a manifest is missing, the row and its
-  // note stay hidden.
+  // above: find the local-area build, then read its release manifest (the
+  // build date) and its build manifest (households, targets and the share of
+  // targets within 10%). If no local build is published, or either manifest
+  // is missing, the row and its note stay hidden.
   (async () => { try {
     const build = await releases.localAreaBuild();
     if (!build) throw new Error("no local build");
-    const fileUrl = (name) => releases.fileUrl(build.folder + name);
-    const rm = await getJSON(fileUrl("release_manifest.json"));
-    const gs = await getJSON(fileUrl("gate_summary.json"));
-    const cal = (gs.gates && gs.gates.calibration) || {};
+    const [rm, bm] = await Promise.all([
+      getJSON(releases.fileUrl(build.folder + "release_manifest.json")),
+      getJSON(releases.fileUrl(build.buildManifest)),
+    ]);
+    const dataset = bm.dataset || {};
+    const cal = bm.calibration || {};
 
     const bits = [];
     // A build-folder release manifest records built_at at its top level (its
@@ -77,15 +80,8 @@
       rm.built_at || (rm.build && rm.build.built_at) || build.publishedAt;
     const date = day(builtAt || "");
     if (date) bits.push(date);
-    // household count is the export record count; the two manifests above don't
-    // carry it directly, so read it from the release's calibration diagnostics.
-    try {
-      const cd = await getJSON(fileUrl("calibration_diagnostics.json"));
-      const n =
-        (cd.target_surface && cd.target_surface.n_records) ?? cd.n_records;
-      if (typeof n === "number")
-        bits.push(n.toLocaleString("en-US") + " households");
-    } catch (_) {}
+    if (typeof dataset.households === "number")
+      bits.push(dataset.households.toLocaleString("en-US") + " households");
     if (typeof cal.n_targets === "number")
       bits.push(cal.n_targets.toLocaleString("en-US") + " targets");
     if (typeof cal.fraction_within_10pct === "number")
