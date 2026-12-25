@@ -72,7 +72,7 @@
       <div class="metric">
         <span class="metric-label mono">calibration loss</span>
         <span class="metric-val">0.022<span class="metric-vs">from 1.831 at design weights</span></span>
-        <span class="metric-note">capped relative-error loss, 3,704 targets</span>
+        <span class="metric-note">mean squared relative error, uncapped, 3,704 targets</span>
       </div>
       <div class="metric">
         <span class="metric-label mono">targets within 10%</span>
@@ -140,7 +140,7 @@
     <figure class="diagram-figure">
       <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="calib-hier-title calib-hier-desc">
         <title id="calib-hier-title">The target surface feeds one bounded gradient-descent reweighting</title>
-        <desc id="calib-hier-desc">A hierarchical target surface — national totals from Census, IRS SOI, and BEA; state adjusted gross income and program administrative totals; program targets — is fit jointly as one surface by gradient descent on a capped relative-error loss with a hard 50-times weight-ratio bound. On the current release the loss drops from 1.831 at design weights to 0.022, and targets within 10 percent rise from 22.2 percent to 94.7 percent, across 3,704 targets.</desc>
+        <desc id="calib-hier-desc">A hierarchical target surface — national totals from Census, IRS SOI, and BEA; state adjusted gross income and program administrative totals; program targets — is fit jointly as one surface by gradient descent on a capped relative-error loss with a hard 50-times weight-ratio bound. On the current release the uncapped mean squared relative error drops from 1.831 at design weights to 0.022, and targets within 10 percent rise from 22.2 percent to 94.7 percent, across 3,704 targets.</desc>
 
         <!-- left: the hierarchical target surface -->
         <text class="dg-kicker" x="8" y="16">the target surface · 3,704 targets, one joint fit</text>
@@ -183,7 +183,7 @@
         <text class="dg-kicker" x="8" y="284">at design weights</text>
         <text class="dg-kicker" x="470" y="284" fill="var(--amber-soft)">after calibration</text>
 
-        <text class="dg-label" x="8" y="308">loss</text>
+        <text class="dg-label" x="8" y="308">mean sq. error</text>
         <text class="dg-value" x="120" y="312" style="font-size:20px;" fill="var(--paper-dim)">1.831</text>
         <path class="dg-edge" d="M 250 306 L 300 306" marker-end="url(#calib-arrow)"/>
         <text class="dg-value" x="470" y="312" style="font-size:20px;">0.022</text>
@@ -200,7 +200,7 @@
         </defs>
       </svg>
       <figcaption>
-        The hierarchy — national, state, and program targets — is fit as <strong>one</strong> joint surface, not reconciled in separate passes. Gradient descent on a capped relative-error loss moves weights (never target values written into records) under a hard 50× ratio bound: the landmine guard that stops any one household's influence running away. On the current release, loss falls from 1.831 to 0.022 and targets within 10% rise from 22.2% to 94.7%.
+        The hierarchy — national, state, and program targets — is fit as <strong>one</strong> joint surface, not reconciled in separate passes. Gradient descent on a capped relative-error loss moves weights (never target values written into records) under a hard 50× ratio bound: the landmine guard that stops any one household's influence running away. On the current release, the mean squared relative error, measured without the cap, falls from 1.831 to 0.022 and targets within 10% rise from 22.2% to 94.7%.
       </figcaption>
     </figure>
   </section>

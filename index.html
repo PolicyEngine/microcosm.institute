@@ -66,7 +66,7 @@
         <a class="btn btn-ghost" href="/papers">Read the papers</a>
       </div>
       <p class="hero-foot reveal" style="--d:4">
-        <span class="mono">every point above is a synthetic household · brightness ∝ survey weight</span>
+        <span class="mono">illustration · points stand for synthetic households, brighter for larger survey weights · placed and weighted at random</span>
       </p>
     </div>
   </section>
@@ -196,21 +196,23 @@
         load-bearing: observations, then enrichment, then rules, then seeds,
         then simulation, then weights. Gates between stages make each hand-off
         refuse silently-broken inputs instead of passing them downstream.
-        Two states are drawn below, both honestly: the pipeline the certified
-        build actually runs — including the machinery its own postmortems
-        condemned — and the operator algebra the open epics land
+        Two states are drawn below, both honestly: the pipeline that Build M,
+        the certified build on 21 July 2026, ran — including the machinery its
+        own postmortems condemned — and the operator algebra the open epics land
         (<a href="https://github.com/PolicyEngine/microcosm/issues/395">#395</a>,
         <a href="https://github.com/PolicyEngine/microcosm/issues/449">#449</a>,
         <a href="https://github.com/PolicyEngine/microcosm/issues/463">#463</a>,
         <a href="https://github.com/PolicyEngine/microcosm/issues/469">#469</a>).
+        The build certified now is read live under
+        <a href="#releases">releases</a> below.
       </p>
     </div>
 
-    <div class="pipeline-state-label mono">shipping today — certified Build M (98bf731)</div>
+    <div class="pipeline-state-label mono">as of 21 July 2026 — certified Build M (98bf731)</div>
     <figure class="diagram-figure pipeline-figure">
       <div class="pipeline-scroll">
         <svg viewBox="0 0 940 566" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);">
-          <title>Today: harmonize, clone, impute, assemble; then derive, seed take-up with SSI-specific count matching, materialize per batch, calibrate, and reconcile SSI in a loop marked for deletion; gates at the hand-offs.</title>
+          <title>Build M, as of 21 July 2026: harmonize, clone, impute, assemble; then derive, seed take-up with SSI-specific count matching, materialize per batch, calibrate, and reconcile SSI in a loop marked for deletion; gates at the hand-offs.</title>
 
           <!-- row 1: building the frame -->
           <rect x="10" y="34" width="190" height="68" rx="6" fill="var(--ink-2)" stroke="var(--line)"/>
@@ -221,12 +223,12 @@
           <rect x="236" y="34" width="170" height="68" rx="6" fill="var(--ink-2)" stroke="var(--line)"/>
           <text x="248" y="60" fill="var(--paper)" font-size="13">PUF clone twins</text>
           <text x="248" y="78" fill="var(--paper-faint)" font-size="10.5">fused tax-detail twins</text>
-          <text x="248" y="92" fill="var(--paper-faint)" font-size="10.5">on the asec spine today</text>
+          <text x="248" y="92" fill="var(--paper-faint)" font-size="10.5">on the asec spine</text>
 
           <rect x="436" y="34" width="216" height="68" rx="6" fill="var(--ink-2)" stroke="var(--line)"/>
           <text x="448" y="60" fill="var(--paper)" font-size="13">Cross-source imputations</text>
           <text x="448" y="78" fill="var(--paper-faint)" font-size="10.5">scf wealth · sipp tips</text>
-          <text x="448" y="92" fill="var(--paper-faint)" font-size="10.5">on the asec spine today</text>
+          <text x="448" y="92" fill="var(--paper-faint)" font-size="10.5">on the asec spine</text>
 
           <rect x="688" y="34" width="242" height="68" rx="6" fill="var(--ink-2)" stroke="var(--amber-soft)" stroke-width="1.25"/>
           <text x="700" y="60" fill="var(--paper)" font-size="13">Assemble multispine</text>
@@ -317,13 +319,13 @@
         </svg>
       </div>
       <figcaption>
-        The certified build, drawn without flattery. The PUF twins and SCF/SIPP
-        imputations still run on the ASEC spine before assembly; take-up seeding
-        carries SSI-specific count-matching; materialization constructs an engine
-        system per household batch; and the SSI reconcile loop re-materializes
-        target families under fresh weights until its caps say stop. The dashed
-        machinery is condemned by its own measurements — the deletion set of
-        microcosm#463, #468 and #469.
+        Build M as of 21 July 2026, drawn without flattery. The PUF twins and
+        SCF/SIPP imputations ran on the ASEC spine before assembly; take-up
+        seeding carried SSI-specific count-matching; materialization constructed
+        an engine system per household batch; and the SSI reconcile loop
+        re-materialized target families under fresh weights until its caps said
+        stop. The dashed machinery is condemned by its own measurements — the
+        deletion set of microcosm#463, #468 and #469.
       </figcaption>
     </figure>
 
@@ -432,7 +434,7 @@
         (#463); calibration is descent on a static matrix that includes the
         congressional-district surface (#288, #449); and the export answers to
         the hardened gate set, including the dollar-row fit and tail-concentration
-        gates that certification of the current build motivated (#464).
+        gates that certification of Build M motivated (#464).
       </figcaption>
     </figure>
   </section>
@@ -639,8 +641,9 @@ sim = managed_microsimulation()<span class="qs-c">   # policyengine_us.Microsimu
       Per individual target the incumbent still wins more often (2,528 of 3,704
       to our 1,127) — we win big where we win and lose narrowly where we lose.
       Net short-term capital gains land on the signed PUF-anchored target
-      (−$77.4B), and every donor is a primary survey; every remaining gap is
-      itemized on the <a href="/calibration">calibration strategy page</a>. The two
+      (−$77.4B), and every donor is a primary source: a survey or the IRS
+      public-use tax file. Every remaining gap is itemized on the
+      <a href="/calibration">calibration strategy page</a>. The two
       populations share an open-source unit-construction engine, so this measures
       synthesis quality on a partly shared scaffold. We report the gaps, not just
       the wins. This head-to-head is a fixed comparison as of that date; the

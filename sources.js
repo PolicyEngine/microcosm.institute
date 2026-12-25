@@ -71,6 +71,6 @@
   if (note)
     note.textContent =
       `Variable counts are live from this release's lineage table (${(d.headline.n_targets || 3704).toLocaleString()} calibration targets). ` +
-      "Every donor is a primary survey; the enhanced CPS appears only as the benchmark the finished dataset is scored against, never as a build input. " +
+      "Every donor is a primary source: a survey or the IRS public-use tax file. The enhanced CPS appears only as the benchmark the finished dataset is scored against, never as a build input. " +
       "Calibration adjusts weights only — no target value is ever written into a record.";
 })();
