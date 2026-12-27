@@ -246,14 +246,16 @@
         targets.</strong> It doesn't make them match: in the UK leg's first
         run, the mean absolute relative error against 568 UK targets was
         still 0.309 after calibration (<a href="#uk">section 07</a>). The gap
-        that remains against the FRS microdata is therefore partly totals
-        that calibration missed, and partly the joint distribution underneath
-        them, which the recalibrated file inherited from the US support it
-        started from and which reweighting to totals cannot repair. That
-        second part is the quantitative test of the microcosm thesis stated on
-        the <a href="/support">support strategy page</a>: everything downstream
-        can reweight the support; nothing downstream can repair it. The UK
-        benchmark turns that sentence into a number.
+        that remains against the FRS microdata has several sources: totals
+        that calibration missed, variables mapped wrongly from the US file,
+        and the joint distribution that the recalibrated file inherited from
+        its US support. The benchmark scores them together and can't say how
+        large each one is. Mapping alone can matter a lot: leaving out US
+        capital gains, which entered no calibration target, took the
+        net-income view from 12.5 to 1.5 times its sampling-noise floor. The
+        thesis on the <a href="/support">support strategy page</a>, that
+        everything downstream can reweight the support and nothing downstream
+        can repair it, is about the third source only.
       </p>
     </div>
     <div class="cards">
@@ -758,8 +760,9 @@
         <p>
           Scored on the population-view harness against the untouched native
           FRS file: income intermediate, tax-and-benefit, net-income, and the
-          omnibus view all clearly distinct. The residual is the inherited
-          joint structure reweighting cannot repair. The repaired-feed rerun
+          omnibus view all clearly distinct. The score doesn't separate
+          missed totals and wrong mappings from the inherited joint
+          structure. The repaired-feed rerun
           (v1.1, next card) moves this same verdict, on the same view, in two
           directions at once.
           <span class="mono" style="display:block; margin-top:8px; font-size:11px; color:var(--paper-faint);">[SOURCE: artifacts/scorecard.json verdict]</span>

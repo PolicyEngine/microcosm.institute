@@ -57,13 +57,15 @@
   <section id="explainer" class="band">
     <div class="band-head">
       <span class="kicker mono">01 — the 30-second version</span>
-      <h2>One release, read live.</h2>
+      <h2>One release, in numbers.</h2>
     </div>
     <div class="prose">
       <p>
-        The numbers below come from the same release registry the homepage
-        reads — populace-us-2024-5da5a95, calibrated against 3,704
+        The numbers on this page are a snapshot of one release,
+        populace-us-2024-5da5a95 from June 2026, calibrated against 3,704
         administrative targets spanning Census, IRS, BEA, and state agencies.
+        The <a href="/#releases">homepage</a> shows the release that's
+        current now.
         Calibration adjusts weights only: no target value is ever written
         into a record.
       </p>
@@ -89,9 +91,9 @@
       <span class="mono">populace-us-2024-5da5a95 · calibration.json, generated 2026-06-15.</span>
       82 of 3,704 targets still miss by more than 50% after calibration —
       mostly thin families with few observations (rent-and-royalty net losses
-      is the extreme case: 28 targets, 0% within 10%). The per-family
-      breakdown below is the same table the release registry exposes; nothing
-      here is rounded or selected for effect.
+      is the extreme case: 28 targets, 0% within 10%). The error on every
+      target, and the table by family, are in
+      <a href="/data/calibration.json">that release's diagnostics file</a>.
     </p>
   </section>
 
@@ -116,7 +118,7 @@
         <h3>Hard ratio bound against landmines</h3>
         <p>
           Design weights can move only up to a fixed multiple of their
-          starting value (50× on the current release). Unbounded calibrators
+          starting value (50× in the June 2026 release). Unbounded calibrators
           — including several classical methods — can send an individual
           weight arbitrarily high in pursuit of a thin target; the bound
           trades a small amount of in-fit accuracy for a hard cap on any one
@@ -140,7 +142,7 @@
     <figure class="diagram-figure">
       <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="calib-hier-title calib-hier-desc">
         <title id="calib-hier-title">The target surface feeds one bounded gradient-descent reweighting</title>
-        <desc id="calib-hier-desc">A hierarchical target surface — national totals from Census, IRS SOI, and BEA; state adjusted gross income and program administrative totals; program targets — is fit jointly as one surface by gradient descent on a capped relative-error loss with a hard 50-times weight-ratio bound. On the current release the uncapped mean squared relative error drops from 1.831 at design weights to 0.022, and targets within 10 percent rise from 22.2 percent to 94.7 percent, across 3,704 targets.</desc>
+        <desc id="calib-hier-desc">A hierarchical target surface — national totals from Census, IRS SOI, and BEA; state adjusted gross income and program administrative totals; program targets — is fit jointly as one surface by gradient descent on a capped relative-error loss with a hard 50-times weight-ratio bound. In the June 2026 release populace-us-2024-5da5a95, the uncapped mean squared relative error drops from 1.831 at design weights to 0.022, and targets within 10 percent rise from 22.2 percent to 94.7 percent, across 3,704 targets.</desc>
 
         <!-- left: the hierarchical target surface -->
         <text class="dg-kicker" x="8" y="16">the target surface · 3,704 targets, one joint fit</text>
@@ -183,7 +185,8 @@
         <text class="dg-kicker" x="8" y="284">at design weights</text>
         <text class="dg-kicker" x="470" y="284" fill="var(--amber-soft)">after calibration</text>
 
-        <text class="dg-label" x="8" y="308">mean sq. error</text>
+        <text class="dg-label" x="8" y="302">mean squared</text>
+        <text class="dg-label" x="8" y="314">relative error</text>
         <text class="dg-value" x="120" y="312" style="font-size:20px;" fill="var(--paper-dim)">1.831</text>
         <path class="dg-edge" d="M 250 306 L 300 306" marker-end="url(#calib-arrow)"/>
         <text class="dg-value" x="470" y="312" style="font-size:20px;">0.022</text>
@@ -200,7 +203,7 @@
         </defs>
       </svg>
       <figcaption>
-        The hierarchy — national, state, and program targets — is fit as <strong>one</strong> joint surface, not reconciled in separate passes. Gradient descent on a capped relative-error loss moves weights (never target values written into records) under a hard 50× ratio bound: the landmine guard that stops any one household's influence running away. On the current release, the mean squared relative error, measured without the cap, falls from 1.831 to 0.022 and targets within 10% rise from 22.2% to 94.7%.
+        The hierarchy — national, state, and program targets — is fit as <strong>one</strong> joint surface, not reconciled in separate passes. Gradient descent on a capped relative-error loss moves weights (never target values written into records) under a hard 50× ratio bound: the landmine guard that stops any one household's influence running away. In the June 2026 release populace-us-2024-5da5a95, the mean squared relative error, measured without the cap, falls from 1.831 to 0.022 and targets within 10% rise from 22.2% to 94.7%.
       </figcaption>
     </figure>
   </section>

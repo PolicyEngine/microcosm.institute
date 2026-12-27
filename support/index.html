@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The support — microcosm</title>
-<meta name="description" content="The support is the set of records a population estimate runs on and the values they carry. microcosm builds it by composing observed survey records — a spine from one survey, variables from others — completed by drawing from the population's conditional distribution." />
+<meta name="description" content="The support is the set of records a population estimate runs on and the values they carry. microcosm builds it by composing observed survey and tax-return records — a spine from one survey, variables from other sources — completed by drawing from the population's conditional distribution." />
 <meta property="og:title" content="The support — microcosm" />
-<meta property="og:description" content="Which records exist and what they carry: a spine of observed survey records, donor channels, and sequential zero-inflated quantile regression forests, with each design choice measured against the same estimator without it." />
+<meta property="og:description" content="Which records exist and what they carry: a spine of observed CPS records, donor channels, and sequential zero-inflated quantile regression forests, with each design choice measured against the same estimator without it." />
 <meta property="og:type" content="article" />
 <link rel="icon" type="image/svg+xml" href="/assets/microcosm-operator.svg" />
 <meta name="theme-color" content="#F6FAF7" />
@@ -41,10 +41,11 @@
       <p class="strategy-lede reveal" style="--d:2">
         A population estimate runs on a set of records: which households exist
         in the file, and what values each one carries. That set is the support.
-        microcosm builds it by composing observed survey records — a spine from
-        one survey, variables from all of them — with each record completed by
-        drawing from the population's conditional distribution. Everything
-        downstream can reweight the support; nothing downstream can repair it.
+        microcosm builds it by composing observed survey and tax-return
+        records — a spine from one survey, variables from all the sources —
+        with each record completed by drawing from the population's conditional
+        distribution. Everything downstream can reweight the support; nothing
+        downstream can repair it.
       </p>
       <div class="strategy-status-row reveal" style="--d:3">
         <span class="tag tag-preprint">paper: preprint</span>
@@ -112,18 +113,18 @@
         <header><span class="card-id mono">composition</span><span class="tag tag-live">shipped</span></header>
         <h3>Multispine</h3>
         <p>
-          Every record in the support is an observed survey record, never a
-          synthesized one: a CPS ASEC spine carries the demographics, a PUF
-          support channel carries tax detail, and an ACS channel is planned.
-          Cloned records keep their source identity, so every value traces to
-          the survey that observed it.
+          Every record in the support is observed, never synthesized: a CPS
+          ASEC spine carries the demographics, the IRS public-use tax file
+          (PUF) carries tax detail, and the state and district file adds ACS
+          records. Cloned records keep their source identity, so every
+          observed value traces to the survey or tax file that holds it.
         </p>
       </article>
       <article class="card">
         <header><span class="card-id mono">completion</span><span class="tag tag-live">shipped</span></header>
         <h3>Sequential zero-inflated QRF</h3>
         <p>
-          Variables a record's own survey didn't observe are drawn, not
+          Variables a record's own source didn't observe are drawn, not
           predicted: a gate model settles the zero/participation regime, a
           quantile regression forest draws the amount within it, and
           multi-component targets are drawn in sequence, each conditioned on
@@ -147,7 +148,7 @@
     <figure class="diagram-figure">
       <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="support-flow-title support-flow-desc">
         <title id="support-flow-title">How the support is built</title>
-        <desc id="support-flow-desc">Three observed-survey channels — the CPS ASEC spine, the PUF donor channel, and a planned ACS channel — feed a clone step that preserves each record's source identity, then a sequential zero-inflated quantile-regression-forest completion step draws every variable a record's own survey didn't observe. The output is the support.</desc>
+        <desc id="support-flow-desc">Three channels of observed records — the CPS ASEC spine, the donor channel from the IRS public-use tax file, and an ACS channel in the state and district file — feed a clone step that preserves each record's source identity, then a sequential zero-inflated quantile-regression-forest completion step draws every variable a record's own source didn't observe. The output is the support.</desc>
 
         <!-- source channels -->
         <rect class="dg-box-accent" x="8" y="18" width="196" height="56" rx="5"/>
@@ -160,15 +161,15 @@
         <text class="dg-title" x="24" y="132">IRS SOI PUF</text>
         <text class="dg-label" x="24" y="146">tax detail</text>
 
-        <rect class="dg-box-planned" x="8" y="170" width="196" height="56" rx="5"/>
-        <text class="dg-kicker" x="24" y="188">donor channel · planned</text>
+        <rect class="dg-box" x="8" y="170" width="196" height="56" rx="5"/>
+        <text class="dg-kicker" x="24" y="188">local files</text>
         <text class="dg-title" x="24" y="208">Census ACS</text>
-        <text class="dg-label" x="24" y="222">not yet integrated</text>
+        <text class="dg-label" x="24" y="222">states and districts</text>
 
         <!-- edges into clone -->
         <path class="dg-edge" d="M 204 46 C 250 46, 250 100, 300 100"/>
         <path class="dg-edge" d="M 204 122 L 300 122"/>
-        <path class="dg-edge-planned" d="M 204 198 C 250 198, 250 144, 300 144"/>
+        <path class="dg-edge" d="M 204 198 C 250 198, 250 144, 300 144"/>
 
         <!-- clone stage -->
         <rect class="dg-box-accent" x="300" y="76" width="150" height="72" rx="5"/>
@@ -212,7 +213,7 @@
         <path class="dg-edge" d="M 620 248 L 620 224" stroke-dasharray="2 2"/>
       </svg>
       <figcaption>
-        The support's build path: each channel is an <strong>observed</strong> survey record, never a synthesized one. Cloning keeps every record's source identity, so a value can always be traced back to the survey that measured it. Completion runs a gate model (zero/participation regime) then a quantile regression forest (the amount), sequencing multi-component targets so each is conditioned on the ones already drawn.
+        The support's build path: each channel holds <strong>observed</strong> records from a survey or the IRS public-use tax file, never synthesized ones. Cloning keeps every record's source identity, so an observed value can always be traced back to its source. Completion runs a gate model (zero/participation regime) then a quantile regression forest (the amount), sequencing multi-component targets so each is conditioned on the ones already drawn.
       </figcaption>
     </figure>
   </section>
