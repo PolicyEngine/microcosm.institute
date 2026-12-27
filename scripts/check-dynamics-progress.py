@@ -12,9 +12,9 @@ no CI. Run it from the repository root before changing the page:
 
 The first command runs only the static checks; the last runs both.
 CHROMIUM_EXECUTABLE names a Chromium binary to use instead of Playwright's.
-Set PROGRESS_JSON and SCORECARD_JSON to local copies of upstream's
-docs/progress/progress.json and scorecard.json to check that the baked copies
-equal them.
+The static checks also compare the copies inside the page with the files in
+dynamics/progress-data/, which the page loads. After changing a file there, run
+scripts/bake-dynamics-progress.py.
 """
 
 import json
@@ -23,7 +23,6 @@ import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
 
 try:
     from playwright.sync_api import sync_playwright
@@ -31,16 +30,17 @@ except ImportError:  # StaticPageTest still runs.
     sync_playwright = None
 
 PAGE_URL = "https://microcosm.institute/dynamics/progress"
-UPSTREAM = "https://raw.githubusercontent.com/PolicyEngine/microcosm-dynamics/master/docs/progress"
-PROGRESS_URL = f"{UPSTREAM}/progress.json"
-SCORECARD_URL = f"{UPSTREAM}/scorecard.json"
-HTML = (Path(__file__).resolve().parents[1] / "dynamics/progress.html").read_text(
-    encoding="utf-8"
-)
-
-
-# The base the page's noteHref resolves relative note targets against.
-UPSTREAM_DOCS = re.search(r'var UPSTREAM_DOCS =\s*"([^"]+)";', HTML)[1]
+DATA_URL = "https://microcosm.institute/dynamics/progress-data"
+PROGRESS_URL = f"{DATA_URL}/progress.json"
+SCORECARD_URL = f"{DATA_URL}/scorecard.json"
+DYNAMICS = Path(__file__).resolve().parents[1] / "dynamics"
+HTML = (DYNAMICS / "progress.html").read_text(encoding="utf-8")
+BAKED_FILES = {
+    "BAKED": "progress.json",
+    "BAKED_SCORECARD": "scorecard.json",
+    "BAKED_DETAIL": "detail.json",
+}
+DATA_DATE = re.search(r'^  var DATA_DATE = "([^"]+)";$', HTML, re.MULTILINE)[1]
 NOTE_LINK = re.compile(r"\[([^\]]+)\]\(([^()\s]+)\)")
 FORECAST_ENDINGS = {
     "stopped": ", as of the snapshot. Dates are point-in-time forecasts, not commitments.",
@@ -132,7 +132,7 @@ def static(element_id):
 
 class StaticPageTest(unittest.TestCase):
     def test_baked_blobs_parse_and_cannot_end_the_inline_script(self):
-        for name in ("BAKED", "BAKED_SCORECARD"):
+        for name in BAKED_FILES:
             self.assertIsNone(
                 re.search(r"</script|<!--", baked_literal(name), re.IGNORECASE), name
             )
@@ -146,16 +146,12 @@ class StaticPageTest(unittest.TestCase):
         self.assertEqual(
             notice.text, "Historical snapshot. " + NOTE_LINK.sub(r"\1", note)
         )
-        # Every link in today's note is relative, so the page resolves it
-        # against upstream's docs/ folder (noteHref); each label keeps its link.
-        self.assertTrue(NOTE_LINK.findall(note))
-        self.assertEqual(
-            notice.links,
-            [
-                (label, urljoin(UPSTREAM_DOCS, target))
-                for label, target in NOTE_LINK.findall(note)
-            ],
-        )
+        # Every link in today's note is relative, so the page shows its label
+        # as plain text (noteHref).
+        targets = [target for _, target in NOTE_LINK.findall(note)]
+        self.assertTrue(targets)
+        self.assertFalse([target for target in targets if ":" in target])
+        self.assertEqual(notice.links, [])
 
     def test_static_copy_equals_copy_stopped(self):
         copy = copy_state("stopped")
@@ -172,24 +168,22 @@ class StaticPageTest(unittest.TestCase):
     def test_static_as_of_line_gives_the_baked_date(self):
         self.assertEqual(
             static("asof").text,
-            f"Snapshot of {baked('BAKED')['as_of'][:10]} (UTC).",
+            f"As of {DATA_DATE} · snapshot of {baked('BAKED')['as_of'][:10]} (UTC).",
         )
 
-    def test_baked_copies_equal_upstream_when_given(self):
-        checked = 0
-        for name, variable in (
-            ("BAKED", "PROGRESS_JSON"),
-            ("BAKED_SCORECARD", "SCORECARD_JSON"),
-        ):
-            path = os.getenv(variable)
-            if path:
-                upstream = json.loads(Path(path).read_text(encoding="utf-8"))
-                self.assertEqual(baked(name), upstream, name)
-                checked += 1
-        if not checked:
-            self.skipTest(
-                "set PROGRESS_JSON or SCORECARD_JSON to compare with upstream"
+    def test_baked_copies_equal_the_files_in_the_site(self):
+        for name, filename in BAKED_FILES.items():
+            path = DYNAMICS / "progress-data" / filename
+            self.assertEqual(
+                baked(name), json.loads(path.read_text(encoding="utf-8")), name
             )
+
+    def test_page_loads_only_the_files_in_the_site(self):
+        self.assertIn('  var DATA = "/dynamics/progress-data/";\n', HTML)
+        self.assertEqual(
+            sorted(re.findall(r"\bfetch\(([^,]+),", HTML)),
+            sorted(f'DATA + "{filename}"' for filename in BAKED_FILES.values()),
+        )
 
 
 class ProgressPageTest(unittest.TestCase):
@@ -257,11 +251,11 @@ class ProgressPageTest(unittest.TestCase):
         scorecard_date = baked("BAKED_SCORECARD")["as_of"][:10]
         self.assertEqual(
             baked_page.locator("#asof").inner_text(),
-            f"Snapshot of {progress_date} (UTC).",
+            f"As of {DATA_DATE} · snapshot of {progress_date} (UTC).",
         )
         self.assertEqual(
             baked_page.locator("#scorecard-asof").inner_text(),
-            f"Scorecard as of {scorecard_date}.",
+            f"As of {DATA_DATE} · scorecard of {scorecard_date}.",
         )
         self.assertFalse(static_page.locator("#scorecard-section").is_visible())
         self.assertNotIn(
@@ -289,18 +283,14 @@ class ProgressPageTest(unittest.TestCase):
             note.inner_text(), "Historical snapshot. <em>Snapshot</em> ledger external"
         )
         self.assertEqual(note.locator("em").count(), 0)
-        self.assertEqual(note.locator("a").count(), 1)
-        self.assertEqual(
-            note.locator("a").get_attribute("href"),
-            "https://github.com/PolicyEngine/microcosm-dynamics/blob/master/docs/parity-ledger.md",
-        )
+        self.assertEqual(note.locator("a").count(), 0)
         self.assertEqual(
             page.locator("#asof").inner_text(),
-            "Snapshot of 2030-01-01 (UTC) · from the repository.",
+            f"As of {DATA_DATE} · snapshot of 2030-01-01 (UTC).",
         )
-        self.assertEqual(page.locator(".live-dot").count(), 0)
         self.assertEqual(
-            page.locator("#scorecard-asof").inner_text(), "Scorecard as of 2030-01-03."
+            page.locator("#scorecard-asof").inner_text(),
+            f"As of {DATA_DATE} · scorecard of 2030-01-03.",
         )
 
     def test_unarchived_progress_and_undated_scorecard(self):
@@ -310,7 +300,6 @@ class ProgressPageTest(unittest.TestCase):
         del scorecard["as_of"]
         page = self.load({PROGRESS_URL: progress, SCORECARD_URL: scorecard})
         self.assertFalse(page.locator("#archived").is_visible())
-        self.assertEqual(page.locator(".live-dot").count(), 1)
         self.assertIn("campaign running", page.locator("#lede-campaign").inner_text())
         self.assertIn("repository today", page.locator("#built-note").inner_text())
         self.assertEqual(
