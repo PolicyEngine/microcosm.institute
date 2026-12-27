@@ -38,6 +38,14 @@ test("the support page doesn't call the IRS tax file a survey", async () => {
   }
   const summary = /<meta name="description" content="([^"]*)"/.exec(support)[1];
   assert.match(summary, /survey and tax-return records/);
+  assert.match(support, /observed value traces to the survey or tax file that holds it/);
+});
+
+test("the support diagram draws the ACS as a source in use", async () => {
+  const support = await readText("support/index.html");
+  const flow = /<desc id="support-flow-desc">.*?<\/svg>/.exec(support)[0];
+  assert.match(flow, /Census ACS<\/text> <text[^>]*>states and districts</);
+  assert.doesNotMatch(flow, /planned/);
 });
 
 test("the hero calls its points an illustration, since field.js draws them at random", async () => {
@@ -73,6 +81,19 @@ test("the anywhere page doesn't read one cause out of the UK benchmark's gap", a
   assert.match(anywhere, /can't say how large each one is/);
   assert.match(anywhere, /The score doesn't separate missed totals and wrong mappings/);
   assert.doesNotMatch(anywhere, /The residual is the inherited|turns that sentence into a number/);
+  assert.match(anywhere, /The mean error doesn't say what causes the other gaps/);
+  assert.doesNotMatch(anywhere, /is inherited joint structure that reweighting/);
+});
+
+test("the anywhere page gives the net-income view's scores the same way everywhere", async () => {
+  const anywhere = await readText("anywhere/index.html");
+  // Section 07's cards hold the measured ratios; the other passages repeat them.
+  const [, high, low] = /<h3>Energy ratio ([\d.]+)× → ([\d.]+)×/.exec(anywhere);
+  const [, before] = /rising from ([\d.]+)× to 12\.5×/.exec(anywhere);
+  assert.ok(anywhere.includes(`net-income view's energy distance from ${high} to ${low} times its sampling-noise floor`));
+  assert.ok(anywhere.includes(`the same view's energy-distance ratio to its floor (${before}× to ${high}×)`));
+  assert.match(anywhere, /crossed the line on the classifier score, while its energy-distance ratio to its floor nearly doubled/);
+  assert.doesNotMatch(anywhere, /a different view's/);
 });
 
 test("figures of the June 2026 release aren't called current or live", async () => {
@@ -85,15 +106,24 @@ test("figures of the June 2026 release aren't called current or live", async () 
     assert.doesNotMatch(text, /same release registry|breakdown below/, page);
     assert.doesNotMatch(text, /current release\b(?! now)|read live|live release registry/i, page);
   }
+  for (const page of ["calibration/index.html", "calibration/paper.html", "evaluation/index.html"]) {
+    assert.doesNotMatch(await readText(page), /live in-fit numbers|the live numbers/i, page);
+  }
+  const sources = await readText("sources.js");
+  assert.match(sources, /lineage table of release \$\{d\.release\}/);
+  assert.doesNotMatch(sources, /are live from/);
 });
 
-test("the homepage's link to the remaining errors leads to a list of every target", async () => {
-  const { targets, headline } = JSON.parse(await readSource("data/calibration.json"));
+test("links to the June 2026 release's errors lead to its own file, which lists every target", async () => {
+  // data/calibration.json always holds the latest release, so it can't be the link.
+  const home = await readText("index.html");
+  const [, own] = /3,704 targets is in <a href="\/(data\/releases\/populace-us-2024-5da5a95-\d{8}\.json)">/.exec(home);
+  assert.match(await readText("calibration/index.html"), new RegExp(`<a href="/${own}">that release's diagnostics file`));
+  const { targets, headline } = JSON.parse(await readSource(own));
+  assert.equal(headline.n_targets, 3704);
   assert.equal(targets.length, headline.n_targets);
   assert.ok(targets.every((target) => Number.isFinite(target.signed_rel_err)));
-  const home = await readText("index.html");
-  assert.match(home, /3,704 targets is in <a href="\/data\/calibration\.json">/);
-  assert.equal(headline.n_targets, 3704);
+  assert.doesNotMatch(home, /Browse every target/);
 });
 
 test("the calibration page's loss is the uncapped mean squared relative error of the released targets", async () => {
