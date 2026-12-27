@@ -117,19 +117,22 @@ function setupGlossaryTooltip() {
   document.addEventListener('scroll', hide, true);
 }
 
+// Registration numbers on issue #42, by exercise.
+const registrationNumbers = {ex1: 13, ex2: 16, ex3: 15, ex4: 17};
+
 function renderTimeline(exercise, target, copy, glossary) {
   const timeline = exercise.timeline;
   const entries = [
-    ['Registration', timeline.registration.at, timeline.registration.url],
+    [`Registration ${registrationNumbers[exercise.id]}`, timeline.registration.at],
     ['Run start', timeline.run.start],
     ['Run end', timeline.run.end],
     ['Output committed', timeline.artifact_commit.at],
-    ['Result posted', timeline.result.at, timeline.result.url]
+    ['Result posted', timeline.result.at]
   ];
   function timestamp(value, timeZone) {
     return new Intl.DateTimeFormat('en-US', {timeZone, month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', ...(value.match(/:\d\dZ$/) && value.split(':').length > 2 ? {second:'2-digit'} : {}), hour12: timeZone !== 'UTC'}).format(new Date(value));
   }
-  target.innerHTML = `<ol class="timeline-events">${entries.map(([label, value, url]) => `<li><strong>${url ? `<a href="${escapeHTML(url)}">${label} <span aria-hidden="true">↗</span></a>` : label}</strong><time datetime="${escapeHTML(value)}">${timestamp(value, 'UTC')} UTC</time><span>${timestamp(value, 'America/New_York')} ET</span></li>`).join('')}</ol><div class="timeline-copy">${markdown(copy)}</div>`;
+  target.innerHTML = `<ol class="timeline-events">${entries.map(([label, value]) => `<li><strong>${label}</strong><time datetime="${escapeHTML(value)}">${timestamp(value, 'UTC')} UTC</time><span>${timestamp(value, 'America/New_York')} ET</span></li>`).join('')}</ol><div class="timeline-copy">${markdown(copy)}</div>`;
   addGlossary(target, glossary);
 }
 
