@@ -9,6 +9,9 @@ import { readFile } from "node:fs/promises";
 
 const SITE_ROOT = new URL("../", import.meta.url);
 const readSource = (path) => readFile(new URL(path, SITE_ROOT), "utf8");
+// The June 2026 release's own file. data/calibration.json follows the latest
+// release, so statements about June are checked against this one.
+const JUNE_RELEASE = "data/releases/populace-us-2024-5da5a95-20260611.json";
 // Collapses line breaks, so a statement matches however the source wraps it.
 const readText = async (path) => (await readSource(path)).replace(/\s+/g, " ");
 
@@ -81,7 +84,9 @@ test("the anywhere page doesn't read one cause out of the UK benchmark's gap", a
   assert.match(anywhere, /can't say how large each one is/);
   assert.match(anywhere, /The score doesn't separate missed totals and wrong mappings/);
   assert.doesNotMatch(anywhere, /The residual is the inherited|turns that sentence into a number/);
-  assert.match(anywhere, /The mean error doesn't say what causes the other gaps/);
+  assert.match(anywhere, /The mean error covers those 568 targets alone/);
+  assert.match(anywhere, /held-out FRS score can come from[^.]*, and that score doesn't separate the three/);
+  assert.doesNotMatch(anywhere, /all count towards it/);
   assert.doesNotMatch(anywhere, /is inherited joint structure that reweighting/);
 });
 
@@ -97,7 +102,7 @@ test("the anywhere page gives the net-income view's scores the same way everywhe
 });
 
 test("figures of the June 2026 release aren't called current or live", async () => {
-  const { release } = JSON.parse(await readSource("data/calibration.json"));
+  const { release } = JSON.parse(await readSource(JUNE_RELEASE));
   const build = release.replace(/-\d{8}$/, "");
   for (const page of ["calibration/index.html", "evaluation/index.html"]) {
     const text = await readText(page);
@@ -115,11 +120,11 @@ test("figures of the June 2026 release aren't called current or live", async () 
 });
 
 test("links to the June 2026 release's errors lead to its own file, which lists every target", async () => {
-  // data/calibration.json always holds the latest release, so it can't be the link.
   const home = await readText("index.html");
-  const [, own] = /3,704 targets is in <a href="\/(data\/releases\/populace-us-2024-5da5a95-\d{8}\.json)">/.exec(home);
-  assert.match(await readText("calibration/index.html"), new RegExp(`<a href="/${own}">that release's diagnostics file`));
-  const { targets, headline } = JSON.parse(await readSource(own));
+  assert.ok(home.includes(`3,704 targets is in <a href="/${JUNE_RELEASE}">`));
+  const calibration = await readText("calibration/index.html");
+  assert.ok(calibration.includes(`<a href="/${JUNE_RELEASE}">that release's diagnostics file`));
+  const { targets, headline } = JSON.parse(await readSource(JUNE_RELEASE));
   assert.equal(headline.n_targets, 3704);
   assert.equal(targets.length, headline.n_targets);
   assert.ok(targets.every((target) => Number.isFinite(target.signed_rel_err)));
@@ -127,7 +132,7 @@ test("links to the June 2026 release's errors lead to its own file, which lists 
 });
 
 test("the calibration page's loss is the uncapped mean squared relative error of the released targets", async () => {
-  const { headline, targets } = JSON.parse(await readSource("data/calibration.json"));
+  const { headline, targets } = JSON.parse(await readSource(JUNE_RELEASE));
   assert.equal(targets.length, headline.n_targets);
   // The release data has per-target errors at the calibrated weights only, so
   // only the final loss can be recomputed here.
