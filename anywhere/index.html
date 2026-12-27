@@ -181,7 +181,7 @@
         <path class="dg-edge" d="M 720 207 C 720 240, 460 240, 460 256"/>
       </svg>
       <figcaption>
-        Three actual runs of the same reweighting operator, placed by domain distance. The congressional-district leg (microcosm's local-area method), the UK leg (v1.2 measured against the held-out FRS, below), and the Belgium leg (a July 2026 pilot, measured below) all ran the same operator. The UK leg's held-out verdict — two of four survey views clearly distinct from native microdata, down from three of four on the as-found file and unchanged since the repaired feed — is the paper's thesis made quantitative; the same repair nearly doubled a different view's continuous energy-distance gap to its floor, and a further declared mapping fix then closed nearly all of that gap while the verdict itself never moved — results reported alongside each other, not one in place of the last. <strong>Same operator, increasing distance</strong> — small and same-institutions at the congressional-district end, large and different-institutions at the Belgium end.
+        Three actual runs of the same reweighting operator, placed by domain distance. The congressional-district leg (microcosm's local-area method), the UK leg (v1.2 measured against the held-out FRS, below), and the Belgium leg (a July 2026 pilot, measured below) all ran the same operator. The UK leg's held-out verdict — two of four survey views clearly distinct from native microdata, down from three of four on the as-found file and unchanged since the repaired feed — is the paper's thesis made quantitative; the repair that brought the net-income view under that line on the classifier also nearly doubled the same view's energy-distance ratio to its floor (6.3× to 12.5×), and a further declared mapping fix then closed nearly all of that gap while the verdict itself never moved — results reported alongside each other, not one in place of the last. <strong>Same operator, increasing distance</strong> — small and same-institutions at the congressional-district end, large and different-institutions at the Belgium end.
       </figcaption>
     </figure>
     <div class="distance-rail">
@@ -205,8 +205,9 @@
           native UK household microdata withheld from the adaptation step —
           with three of four survey views clearly distinct from native, and
           caught a concrete feed defect. A repaired v1.1 rerun moved the
-          headline to two of four views clearly distinct while nearly
-          doubling a different view's energy-distance gap to its floor; a
+          headline to two of four views clearly distinct: the net-income view
+          crossed the line on the classifier score, while its energy-distance
+          ratio to its floor nearly doubled; a
           further v1.2 rerun then applied a single declared mapping fix and
           closed nearly all of that same gap, on the unchanged scoring
           configuration throughout. Verdict and all three runs below.
@@ -242,17 +243,21 @@
         without a native survey holdout.
       </p>
       <p>
-        <strong>Calibration forces target-geography totals to match by
-        construction.</strong> Reweighting is fit to hit published aggregates,
-        so once it runs, the aggregates match almost by definition. Every
-        residual gap that remains against the FRS microdata — not the totals,
-        the joint distribution underneath them — measures something
-        reweighting cannot touch: the joint structure the recalibrated file
-        inherited from the US support it started from. That gap is the
-        quantitative test of the microcosm thesis stated on the
-        <a href="/support">support strategy page</a>: everything downstream
-        can reweight the support; nothing downstream can repair it. The UK
-        benchmark turns that sentence into a number.
+        <strong>Calibration moves target-geography totals towards the
+        targets.</strong> It doesn't make them match: in the UK leg's first
+        run, the mean absolute relative error against 568 UK targets was
+        still 0.309 after calibration (<a href="#uk">section 07</a>). The gap
+        that remains against the FRS microdata has several sources: totals
+        that calibration missed, variables mapped wrongly from the US file,
+        and the joint distribution that the recalibrated file inherited from
+        its US support. The benchmark scores them together and can't say how
+        large each one is. Mapping alone can matter a lot: leaving out US
+        capital gains, which entered no calibration target, took the
+        net-income view's energy distance from 12.5 to 1.5 times its
+        sampling-noise floor. The
+        thesis on the <a href="/support">support strategy page</a>, that
+        everything downstream can reweight the support and nothing downstream
+        can repair it, is about the third source only.
       </p>
     </div>
     <div class="cards">
@@ -662,9 +667,10 @@
       its own counterpart, 87 targets pinned at exactly 1.0 relative error from
       inputs it cannot populate (absent state pension and reported-benefit
       leaves), on 35 of which native's imperfect real estimate is better than
-      the transfer's hard cap. Every residual gap that is not an artifact of
-      one of these two floors is inherited joint structure that reweighting to
-      marginal totals could not repair — the microcosm thesis, measured. The
+      the transfer's hard cap. The mean error covers those 568 targets
+      alone. The gaps in the held-out FRS score can come from totals that
+      calibration missed, from wrong mappings or from inherited joint
+      structure, and that score doesn't separate the three. The held-out
       failure concentrates in the tax-and-benefit view, whose classifier
       separates candidate from native at 0.996–0.998 AUC across all three runs, unchanged
       since v1.1. One finding cut at the mapping itself, widened under the v1.1 repair,
@@ -757,8 +763,9 @@
         <p>
           Scored on the population-view harness against the untouched native
           FRS file: income intermediate, tax-and-benefit, net-income, and the
-          omnibus view all clearly distinct. The residual is the inherited
-          joint structure reweighting cannot repair. The repaired-feed rerun
+          omnibus view all clearly distinct. The score doesn't separate
+          missed totals and wrong mappings from the inherited joint
+          structure. The repaired-feed rerun
           (v1.1, next card) moves this same verdict, on the same view, in two
           directions at once.
           <span class="mono" style="display:block; margin-top:8px; font-size:11px; color:var(--paper-faint);">[SOURCE: artifacts/scorecard.json verdict]</span>

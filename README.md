@@ -25,7 +25,8 @@ python3 -m http.server 4399
 ## Design
 
 Typography: Fraunces (display) · Newsreader (body) · IBM Plex Mono (labels).
-The hero canvas (`field.js`) renders one point of light per synthetic household,
-brightness scaled by survey weight. Respects `prefers-reduced-motion`.
+The hero canvas (`field.js`) is an illustration: each point of light stands for a
+synthetic household, brighter for a larger survey weight, with positions and
+weights drawn at random. Respects `prefers-reduced-motion`.
 
 Deployed to Vercel; static, no framework.

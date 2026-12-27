@@ -1,6 +1,7 @@
-// A field of synthetic households: each point a record, brightness and size
-// scaled by its survey weight. The whole thing drifts slowly, like a nation
-// seen from above.
+// An illustration of a field of synthetic households: each point stands for a
+// record, brighter and larger for a larger survey weight. It reads no data —
+// the PRNG below draws every position and weight. The whole thing drifts
+// slowly, like a nation seen from above.
 (function () {
   "use strict";
   const canvas = document.getElementById("field");

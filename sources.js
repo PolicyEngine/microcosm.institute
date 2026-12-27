@@ -70,7 +70,7 @@
   const note = document.getElementById("sources-note");
   if (note)
     note.textContent =
-      `Variable counts are live from this release's lineage table (${(d.headline.n_targets || 3704).toLocaleString()} calibration targets). ` +
-      "Every donor is a primary survey; the enhanced CPS appears only as the benchmark the finished dataset is scored against, never as a build input. " +
+      `Variable counts come from the lineage table of release ${d.release} (${(d.headline.n_targets || 3704).toLocaleString()} calibration targets). ` +
+      "Every donor is a primary source: a survey or the IRS public-use tax file. The enhanced CPS appears only as the benchmark the finished dataset is scored against, never as a build input. " +
       "Calibration adjusts weights only — no target value is ever written into a record.";
 })();
